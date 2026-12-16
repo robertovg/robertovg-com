@@ -17,7 +17,7 @@ const APP_STORE_URL = 'https://apps.apple.com/app/stronglist/id6819074489'
 const APP_STORE_ID = '6819074489'
 
 // Latest version, named in the hero's link to the updates page.
-const LATEST_VERSION = '1.1'
+const LATEST_VERSION = '1.2'
 const CHANGELOG_PATH = '/projects/stronglist/changelog/'
 
 const SITE_URL = 'https://robertovg.com'

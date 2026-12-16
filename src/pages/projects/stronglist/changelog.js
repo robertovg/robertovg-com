@@ -24,6 +24,43 @@ const ChangelogPage = () => (
         <Link to="/projects/stronglist/">StrongList</Link>.
       </p>
 
+      <h2>Version 1.2</h2>
+      <p>StrongList 1.2 is about training your way and trusting your data.</p>
+      <h3>New</h3>
+      <ul>
+        <li>
+          A different weight for every set. Log a different weight on each set while you train or
+          when you edit a past session, and plan each set's target weight in the plan editor.
+          History shows ranges like 60&ndash;70 kg, and volume counts every set.
+        </li>
+        <li>
+          iCloud sync you can see. Settings &rsaquo; iCloud shows when your last sync was, with a
+          Sync now button. Pull down on Progress to refresh, and a clear notice tells you when a
+          device needs an update.
+        </li>
+        <li>
+          Safer sync. A device that is out of date no longer overwrites newer data or drops
+          sessions.
+        </li>
+        <li>New machine exercises with illustrations, and refreshed exercise images.</li>
+        <li>Plan import with AI now works with single-line pastes.</li>
+        <li>
+          Picks up where you left off. Adding an exercise you have done before fills in the weight,
+          reps and sets from last time, in a session or in a plan.
+        </li>
+        <li>
+          Create a custom exercise right from the exercise search: type the name and tap Create.
+        </li>
+        <li>
+          Finished a workout by mistake? Reopen it from Progress and keep training in the same
+          session.
+        </li>
+      </ul>
+      <h3>Fixed</h3>
+      <ul>
+        <li>The exercise list no longer shows exercises that only appear in archived plans.</li>
+      </ul>
+
       <h2>Version 1.1</h2>
       <h3>New</h3>
       <ul>
@@ -89,6 +126,51 @@ const ChangelogPage = () => (
         Qué cambia en cada versión, sin rodeos. Volver a{' '}
         <Link to="/projects/stronglist/">StrongList</Link>.
       </p>
+
+      <h2>Versión 1.2</h2>
+      <p>StrongList 1.2 va de entrenar a tu manera y fiarte de tus datos.</p>
+      <h3>Nuevo</h3>
+      <ul>
+        <li>
+          Un peso distinto en cada serie. Apunta un peso diferente en cada serie mientras entrenas
+          o al editar una sesión pasada, y fija el peso objetivo de cada serie en el editor del
+          plan. El historial muestra rangos como 60&ndash;70 kg y el volumen cuenta todas las
+          series.
+        </li>
+        <li>
+          Sincronización con iCloud que puedes ver. Ajustes &rsaquo; iCloud te dice cuándo fue la
+          última sincronización, con el botón Sincronizar ahora. Desliza hacia abajo en Progreso
+          para actualizar, y un aviso claro te dice cuándo un dispositivo necesita actualizarse.
+        </li>
+        <li>
+          Sincronización más segura. Un dispositivo desactualizado ya no pisa datos más nuevos ni
+          pierde sesiones.
+        </li>
+        <li>
+          Nuevos ejercicios de máquina con ilustraciones, y imágenes de ejercicios renovadas.
+        </li>
+        <li>
+          La importación de planes con IA funciona ahora con textos pegados en una sola línea.
+        </li>
+        <li>
+          Retoma donde lo dejaste. Al añadir un ejercicio que ya has hecho, se rellenan el peso,
+          las repeticiones y las series de la última vez, en una sesión o en un plan.
+        </li>
+        <li>
+          Crea un ejercicio personalizado desde el buscador de ejercicios: escribe el nombre y toca
+          Crear.
+        </li>
+        <li>
+          ¿Terminaste un entreno por error? Reábrelo desde Progreso y sigue entrenando en la misma
+          sesión.
+        </li>
+      </ul>
+      <h3>Corregido</h3>
+      <ul>
+        <li>
+          La lista de ejercicios ya no enseña los que solo aparecen en planes archivados.
+        </li>
+      </ul>
 
       <h2>Versión 1.1</h2>
       <h3>Nuevo</h3>
