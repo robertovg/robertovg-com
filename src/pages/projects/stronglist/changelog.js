@@ -45,6 +45,10 @@ const ChangelogPage = () => (
         <li>New machine exercises with illustrations, and refreshed exercise images.</li>
         <li>Plan import with AI now works with single-line pastes.</li>
         <li>
+          Smarter exercise recognition when you import a plan with AI, with more exercises in the
+          catalog.
+        </li>
+        <li>
           Picks up where you left off. Adding an exercise you have done before fills in the weight,
           reps and sets from last time, in a session or in a plan.
         </li>
@@ -151,6 +155,10 @@ const ChangelogPage = () => (
         </li>
         <li>
           La importación de planes con IA funciona ahora con textos pegados en una sola línea.
+        </li>
+        <li>
+          Mejor reconocimiento de ejercicios al importar un plan con IA, con más ejercicios en el
+          catálogo.
         </li>
         <li>
           Retoma donde lo dejaste. Al añadir un ejercicio que ya has hecho, se rellenan el peso,
