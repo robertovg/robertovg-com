@@ -85,7 +85,8 @@
     },
     "socket.io-parser": {
       "debug": "^4.4.3"
-    }
+    },
+    "renderkid": "^2.0.7"
   },
   "devDependencies": {
     "babel-core": "^6.26.0",
