@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getPublishedPosts } from '../lib/posts'
+
+const lastPosts = (await getPublishedPosts()).slice(0, 4)
+---
+
+<BaseLayout
+  title="Home - Roberto Vázquez González Site"
+>
+  <section class="home">
+    <h2 class="general__pageTitle">Home</h2>
+    <article class="index__title">My name is Roberto Vázquez González.</article>
+
+    <article class="index__subtitle">
+      I´m an organized and enthusiastic <mark>Full-stack Software Engineer</mark> with
+      <mark> 15+ years of experience</mark>.
+    </article>
+
+    <article class="index__tagline1">
+      I work across the entire stack, from infrastructure and DevOps to backend,{' '}
+      <mark>frontend and UI/UX</mark>, where my passion naturally lies.
+    </article>
+    <article class="index__tagline2">
+      <mark>
+        <span role="img" aria-label="love">
+          💛
+        </span>{' '}
+        ts,
+        <span role="img" aria-label="parenting">
+          {' '}
+          👨‍🍼
+        </span>
+        <span role="img" aria-label="surf">
+          🏄‍
+        </span>
+        <span role="img" aria-label="meditation">
+          🧘‍
+        </span>
+        <span role="img" aria-label="guitar">
+          🎸
+        </span>
+      </mark>
+    </article>
+    <article class="index__news">
+      <h3>This is where I share my projects, thoughts and the tools I enjoy using:</h3>
+      <ul>
+        {
+          lastPosts.map(({ data }) => (
+            <li>
+              <a href={`${data.path}/`}>{data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .home {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template: 52px 100px 100px 1fr / auto;
+    height: 100%;
+    background-color: transparent;
+    .index__title {
+      grid-area: 1 / 1 / 2 /-1;
+      z-index: 1;
+    }
+    .index__subtitle {
+      grid-area: 2 / 1 / 3 /-1;
+      z-index: 1;
+    }
+    .index__tagline1 {
+      grid-area: 3 / 1 / 4 /-1;
+      z-index: 1;
+    }
+    .index__tagline2 {
+      grid-area: 4 / 1 / -1 /-1;
+      z-index: 1;
+    }
+
+    .index__news a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0.2rem 0;
+    }
+  }
+</style>

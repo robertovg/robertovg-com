@@ -1,0 +1,49 @@
+:root {
+  --color-text-dark: #000;
+  --color-text-light: #fff;
+  --color-media: rgb(85, 26, 139);
+  --color-link: #0000ee;
+  --color-border: #ccc;
+  --color-wrapper-bg: rgba(85, 26, 139, 0.05);
+  --color-main-bg: #fff;
+  --color-gradient-top: #3b10bb;
+  --color-gradient-bottom: #1cefff;
+  --color-blog-item-hover: rgba(72, 123, 49, 0.75);
+  --max-main-width: 1200px;
+}
+
+/* CSS Mini Reset */
+html {
+  overflow-y: scroll;
+}
+/* prettier-ignore */
+html , body, div, form, fieldset, legend, label
+{
+  margin: 0;
+  padding: 0;
+}
+/* prettier-ignore */
+table
+{
+ border-collapse: collapse;
+ border-spacing: 0;
+}
+/* prettier-ignore */
+th, td
+{
+ text-align: left;
+ vertical-align: top;
+}
+/* prettier-ignore */
+h1, h2, h3, h4, h5, h6, th, td, caption {
+  font-size: unset;
+  -webkit-margin-before: 0;
+  -webkit-margin-after: 0
+}
+/* prettier-ignore */
+img { border: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+}

@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { formatDate, getPublishedPosts } from '../../lib/posts'
+
+const allPosts = await getPublishedPosts()
+const posts = allPosts.slice(0, 20)
+---
+
+<BaseLayout title="Blog - Roberto Vázquez González Site">
+  <section class="blog">
+    <h2 class="general__pageTitle">Blog Posts</h2>
+    <summary>In this section you can find posts I occasionally create.</summary>
+    <ul>
+      {
+        posts.map(({ data }, index) => (
+          <li>
+            <a href={`${data.path}/`}>
+              <article class="blog-item">
+                <div class="blog-item__image">
+                  <Image
+                    src={data.featuredImage}
+                    alt=""
+                    width={200}
+                    widths={[100, 200, 400, 600]}
+                    sizes="(max-width: 48em) 100px, 200px"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                  />
+                </div>
+                <div class="blog-item__summary">
+                  <h3>{data.title}</h3>
+                  <time datetime={data.date.toISOString().slice(0, 10)}>
+                    {formatDate(data.date, 'long')}
+                  </time>
+                </div>
+              </article>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div>Showing {posts.length} of {allPosts.length}</div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .blog {
+    summary {
+      font-size: 1.2rem;
+    }
+    a,
+    a:link,
+    a:visited {
+      color: var(--color-text-dark);
+      text-decoration: none;
+    }
+    ul {
+      padding: 0;
+      li {
+        list-style: none;
+      }
+    }
+  }
+
+  .blog-item__image {
+    background-color: var(--color-text-light);
+    img {
+      display: block;
+      width: 200px;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+
+  .blog-item {
+    display: grid;
+    grid: auto / 200px 1fr;
+    grid-gap: 1rem;
+    align-content: center;
+    margin-bottom: 1rem;
+    border-radius: 3px;
+    padding: 5px;
+    &:hover {
+      transition: background-color 200ms linear;
+      color: var(--color-text-light);
+      background: var(--color-blog-item-hover);
+      img {
+        opacity: 0.5;
+      }
+    }
+    @media (max-width: 48em) {
+      grid: auto / 100px 1fr;
+      img {
+        width: 100px;
+        max-height: 100px;
+      }
+    }
+    @media (max-width: 23.5em) {
+      grid: 100px 50px / auto;
+      justify-items: center;
+      img {
+        width: 100px;
+        max-height: 100px;
+      }
+    }
+  }
+
+  .blog-item__summary {
+    align-self: center;
+    align-content: center;
+  }
+</style>

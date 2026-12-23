@@ -115,7 +115,7 @@ Everything runs in the browser. No backend, no login, no publishing service.
 
 It also generates a shareable link to the tool with the source URL as a parameter, so anyone can review the source and generate the bookmarklet themselves:
 
-**https://robertovg.com/projects/verifiable-bookmarklets/?src=&lt;url-encoded-source&gt;**
+**[https://robertovg.com/projects/verifiable-bookmarklets/?src=&lt;url-encoded-source&gt;](https://robertovg.com/projects/verifiable-bookmarklets/?src=%3Curl-encoded-source%3E)**
 
 ## Two workflows
 

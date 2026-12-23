@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
+---
+
+<BaseLayout title="Contact - Roberto Vázquez González Site">
+  <section class="contact">
+    <h2 class="general__pageTitle">Contact Me</h2>
+    <article>
+      If you have any questions about my professional experience and/or skills or just want to get in
+      touch, do not hesitate to use the following form.
+    </article>
+    <form id="contactForm">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="What's your name?" />
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="And your email?"
+        required
+      />
+
+      <label for="message">Message</label>
+      <textarea
+        id="message"
+        name="message"
+        cols="30"
+        rows="10"
+        placeholder="What do you want to say?"
+        required
+      ></textarea>
+
+      {siteKey && <div class="turnstile-slot" data-sitekey={siteKey} />}
+      <p class="contact-status contact-error" role="alert" hidden></p>
+
+      <button type="submit">Send it!</button>
+    </form>
+  </section>
+  {
+    siteKey && (
+      <script
+        is:inline
+        slot="head"
+        async
+        defer
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+      />
+    )
+  }
+</BaseLayout>
+
+<script>
+  interface Turnstile {
+    render(element: HTMLElement, options: Record<string, unknown>): string
+    reset(widgetId: string): void
+  }
+
+  const form = document.querySelector<HTMLFormElement>('#contactForm')!
+  const button = form.querySelector('button')!
+  const error = form.querySelector<HTMLElement>('.contact-error')!
+  const slot = form.querySelector<HTMLElement>('.turnstile-slot')
+  const getTurnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile
+
+  let token = ''
+  let widgetId = ''
+
+  function renderTurnstile() {
+    const turnstile = getTurnstile()
+
+    if (!turnstile) {
+      window.setTimeout(renderTurnstile, 200)
+      return
+    }
+
+    widgetId = turnstile.render(slot!, {
+      sitekey: slot!.dataset.sitekey,
+      callback: (value: string) => {
+        token = value
+      },
+      'expired-callback': () => {
+        token = ''
+      },
+      theme: 'dark',
+    })
+  }
+
+  function showError(message: string) {
+    error.textContent = message
+    error.hidden = !message
+  }
+
+  function setLoading(loading: boolean) {
+    button.disabled = loading
+    button.textContent = loading ? 'Sending...' : 'Send it!'
+  }
+
+  if (slot) renderTurnstile()
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault()
+
+    if (slot && !token) {
+      showError('Please complete the Turnstile challenge before sending the form.')
+      return
+    }
+
+    setLoading(true)
+    showError('')
+
+    try {
+      const { name, email, message } = Object.fromEntries(new FormData(form))
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message, turnstile_token: token || 'dev' }),
+      })
+      const data = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        throw new Error(data.error || 'There was a problem sending the message.')
+      }
+
+      form.reset()
+      window.location.assign('/thanks/')
+    } catch (reason) {
+      showError(reason instanceof Error ? reason.message : 'Unexpected error')
+    } finally {
+      setLoading(false)
+      token = ''
+      if (widgetId) getTurnstile()?.reset(widgetId)
+    }
+  })
+</script>
+
+<style is:global>
+  .contact {
+    max-width: var(--max-main-width);
+    margin: 0 auto;
+
+    article {
+      max-width: 68ch;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    form {
+      margin-top: 2rem;
+      width: 100%;
+      max-width: 44rem;
+      box-sizing: border-box;
+      display: grid;
+      gap: 0.9rem;
+      padding: 1.25rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--color-text-dark);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font: inherit;
+      color: var(--color-text-dark);
+      background-color: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease,
+        background-color 160ms ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(0, 0, 0, 0.44);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--color-gradient-top);
+      box-shadow: 0 0 0 4px rgba(59, 16, 187, 0.12);
+      background-color: #fff;
+    }
+
+    textarea {
+      min-height: 12rem;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .turnstile-slot {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 0.25rem;
+    }
+
+    .contact-status {
+      margin-top: 0.25rem;
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .contact-error {
+      color: #b00020;
+    }
+
+    button {
+      justify-self: start;
+      padding: 0.78rem 1.05rem;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--color-text-dark);
+      font: inherit;
+      font-weight: 600;
+      line-height: 1;
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+    }
+
+    button:hover:not([disabled]) {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 1);
+      border-color: rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+    }
+
+    button:focus {
+      outline: none;
+      border-color: rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    button[disabled] {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    @media (max-width: 640px) {
+      form {
+        padding: 1rem;
+        border-radius: 12px;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import SEO, { type Props as SEOProps } from '../components/SEO.astro'
+import { getActualPage } from '../lib/site'
+
+interface Props extends SEOProps {
+  /** Text of the <title> tag. */
+  title: string
+  noindex?: boolean
+  /** Extra keywords, added before the default ones. */
+  keywords?: string[]
+}
+
+const GA_MEASUREMENT_ID = 'G-EF5D749TST'
+const defaultKeywords = [
+  'developer',
+  'frontend',
+  'digitalNomad',
+  'remote',
+  'javascript',
+  'es6',
+  'react',
+  'angular',
+  'css',
+  'webpack',
+  'graphql',
+  'redux-saga',
+]
+
+const { title, noindex = false, keywords = [], ...seo } = Astro.props
+const actualPage = getActualPage(Astro.url.pathname)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="keywords" content={[...keywords, ...defaultKeywords].join(', ')} />
+    <SEO {...seo} />
+    <link rel="manifest" href="/favicons/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicons/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
+    <link rel="alternate" type="application/json" href="/feed.json" />
+    <slot name="head" />
+    {
+      import.meta.env.PROD && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          />
+          <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+            window.dataLayer = window.dataLayer || []
+            window.gtag = function gtag() {
+              window.dataLayer.push(arguments)
+            }
+            window.gtag('js', new Date())
+            window.gtag('config', GA_MEASUREMENT_ID)
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <div
+      class="page-background"
+      style={`--page-gradient-top: ${actualPage.gradientTop}; --page-gradient-bottom: ${actualPage.gradientBottom}`}
+    >
+      <main class="page">
+        <Header />
+        <div class="page-body"><slot /></div>
+        <Footer />
+      </main>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  .page-background {
+    --padding-base: 16px;
+    padding: calc(var(--padding-base) * 2);
+    background: linear-gradient(
+      to bottom right,
+      var(--page-gradient-top) 0%,
+      var(--page-gradient-bottom) 100%
+    );
+    @media (max-width: 48em) {
+      padding: var(--padding-base);
+    }
+  }
+
+  .page {
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.28);
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: 50px 1fr 100px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'header'
+      'body'
+      'footer';
+    max-width: var(--max-main-width);
+    min-height: calc(100vh - var(--padding-base) * 4);
+    background-color: var(--color-main-bg);
+    opacity: 1;
+    border-radius: 3px;
+    .general__pageTitle {
+      display: none;
+    }
+
+    @media (max-width: 48em) {
+      min-height: calc(100vh - var(--padding-base) * 2);
+      .general__pageTitle {
+        display: unset;
+        position: absolute;
+        margin-left: 1rem;
+        margin-top: 0.75rem;
+        font-size: 1.5rem;
+        top: var(--padding-base);
+        left: var(--padding-base);
+      }
+    }
+  }
+
+  .page-body {
+    grid-area: body;
+    padding: var(--padding-base);
+    min-width: 0;
+  }
+</style>
