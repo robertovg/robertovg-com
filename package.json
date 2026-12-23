@@ -46,8 +46,47 @@
   "overrides": {
     "babel-plugin-styled-components": "1.13.3",
     "gatsby-plugin-sharp": {
-      "sharp": "0.35.3"
-    }
+      "sharp": "0.35.6"
+    },
+    "form-data": "^2.5.7",
+    "shell-quote": "^1.12.0",
+    "sha.js": "^2.4.12",
+    "immutable": "^3.8.4",
+    "js-yaml": "^3.15.3",
+    "minimatch": "^3.1.5",
+    "qs": "^6.17.2",
+    "sockjs": "^0.3.24",
+    "tunnel-agent": "^0.6.0",
+    "trim": "^0.0.3",
+    "webpack-validator": {
+      "lodash": "^4.18.1"
+    },
+    "serve": {
+      "ajv": "^6.15.0"
+    },
+    "socketcluster-client": {
+      "ws": "^3.3.3"
+    },
+    "jimp": {
+      "minimist": "^0.2.4"
+    },
+    "optimist": {
+      "minimist": "^0.2.4"
+    },
+    "engine.io": {
+      "debug": "^4.4.3",
+      "cookie": "^0.7.2"
+    },
+    "node-rest-client": {
+      "debug": "^2.6.9"
+    },
+    "socket.io": {
+      "debug": "^4.4.3"
+    },
+    "socket.io-parser": {
+      "debug": "^4.4.3"
+    },
+    "renderkid": "^2.0.7"
   },
   "devDependencies": {
     "babel-core": "^6.26.0",
