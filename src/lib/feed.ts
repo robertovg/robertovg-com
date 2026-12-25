@@ -22,6 +22,8 @@ export async function getFeedItems() {
         tags: data.tags,
         html: html
           .replace(/^<!DOCTYPE html>/i, '')
+          // Feed readers do not have the styles of the blurred previews.
+          .replace(/<a class="blur-image"[^>]*>(<img[^>]*>)<\/a>/g, '$1')
           .replace(/ srcset="[^"]*"/g, '')
           .replace(/ (src|href)="\/(?!\/)/g, ` $1="${site.url}/`)
           .trim(),

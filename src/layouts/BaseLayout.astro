@@ -47,9 +47,26 @@ const actualPage = getActualPage(Astro.url.pathname)
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicons/favicon.ico" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
     <link rel="alternate" type="application/json" href="/feed.json" />
     <slot name="head" />
+    <script is:inline>
+      // Fade each image in over its blurred preview. Images that come from the
+      // browser cache are shown directly.
+      document.documentElement.classList.add('js')
+      function showImage(event) {
+        const wrapper = event.target.closest?.('.blur-image')
+        if (!wrapper) return
+        const [entry] = performance.getEntriesByName(event.target.currentSrc)
+        if (entry && entry.transferSize === 0 && entry.decodedBodySize > 0) {
+          wrapper.classList.add('is-cached')
+        }
+        wrapper.classList.add('is-loaded')
+      }
+      document.addEventListener('load', showImage, true)
+      document.addEventListener('error', showImage, true)
+    </script>
     {
       import.meta.env.PROD && (
         <>

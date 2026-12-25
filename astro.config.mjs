@@ -1,6 +1,8 @@
+import { fileURLToPath } from 'node:url'
 import { satteri } from '@astrojs/markdown-satteri'
 import react from '@astrojs/react'
 import { defineConfig } from 'astro/config'
+import { previewStyle } from './src/lib/preview.js'
 
 // Open links to other sites in a new tab, without giving them access to window.opener.
 const externalLinks = {
@@ -12,6 +14,29 @@ const externalLinks = {
 
       ctx.setProperty(node, 'target', '_blank')
       ctx.setProperty(node, 'rel', 'nofollow noopener noreferrer')
+    },
+  },
+}
+
+// Give the images of the posts the same blurred preview as BlurImage.astro.
+// PostContent.astro adds the link to the full size image.
+const imagePreviews = {
+  name: 'image-previews',
+  element: {
+    filter: ['img'],
+    async visit(node, ctx) {
+      const src = String(node.properties.src || '')
+      if (!src.startsWith('.') || !ctx.fileURL) return
+
+      ctx.wrapNode(node, {
+        type: 'element',
+        tagName: 'a',
+        properties: {
+          className: ['blur-image'],
+          style: await previewStyle(fileURLToPath(new URL(src, ctx.fileURL))),
+        },
+        children: [],
+      })
     },
   },
 }
@@ -29,7 +54,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: 'prism',
     processor: satteri({
-      hastPlugins: [externalLinks],
+      hastPlugins: [externalLinks, imagePreviews],
       // Keep the quotes and dashes of each post exactly as they were written.
       features: { smartPunctuation: false },
     }),

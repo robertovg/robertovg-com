@@ -1,7 +1,9 @@
 ---
 import 'prismjs/themes/prism.css'
-import { getImage, Image } from 'astro:assets'
+import { getImage } from 'astro:assets'
 import { render } from 'astro:content'
+import BlurImage from '../../components/BlurImage.astro'
+import PostContent from '../../components/PostContent.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { formatDate, getExcerpt, getPublishedPosts } from '../../lib/posts'
 
@@ -41,7 +43,7 @@ const shareImage = await getImage({
 >
   <section class="post">
     <h2 class="general__pageTitle">Blog Post</h2>
-    <Image
+    <BlurImage
       class="post__cover"
       src={featuredImage}
       alt={title}
@@ -53,7 +55,7 @@ const shareImage = await getImage({
     />
     <h1>{title}</h1>
     <time datetime={isoDate}>{formatDate(date, 'short')}</time>
-    <div><Content /></div>
+    <div><PostContent><Content /></PostContent></div>
     <a href="/blog/">Go back to the blog section.</a>
   </section>
 </BaseLayout>
@@ -72,8 +74,10 @@ const shareImage = await getImage({
     }
     .post__cover {
       margin-bottom: 1rem;
-      max-height: 70vh;
-      object-fit: cover;
+      img {
+        max-height: 70vh;
+        object-fit: cover;
+      }
     }
     pre[class*='language-'] {
       margin: 1rem auto;

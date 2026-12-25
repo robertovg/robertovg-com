@@ -79,6 +79,8 @@ To make this flexible padding compatible with the header ( which is sometimes fi
 
 The `Image` component from Astro uses sharp to create every size of each image in webp.
 
+`BlurImage.astro` shows a blurred preview of 20px, included in the HTML, until the image loads. Images inside posts get the same preview from the `image-previews` plugin in `astro.config.mjs`.
+
 ### Favicon
 
 The icons are in `static/favicons`.

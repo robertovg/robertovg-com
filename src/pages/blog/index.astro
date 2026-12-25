@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import BlurImage from '../../components/BlurImage.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { formatDate, getPublishedPosts } from '../../lib/posts'
 
@@ -18,7 +18,7 @@ const posts = allPosts.slice(0, 20)
             <a href={`${data.path}/`}>
               <article class="blog-item">
                 <div class="blog-item__image">
-                  <Image
+                  <BlurImage
                     src={data.featuredImage}
                     alt=""
                     width={200}
@@ -84,7 +84,7 @@ const posts = allPosts.slice(0, 20)
       transition: background-color 200ms linear;
       color: var(--color-text-light);
       background: var(--color-blog-item-hover);
-      img {
+      .blur-image {
         opacity: 0.5;
       }
     }

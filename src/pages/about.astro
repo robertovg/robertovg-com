@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import BlurImage from '../components/BlurImage.astro'
 import avatar from '../images/avatar.jpg'
 import BaseLayout from '../layouts/BaseLayout.astro'
 ---
@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
   <section class="about">
     <h2 class="general__pageTitle">About me</h2>
     <div class="about__avatar">
-      <Image
+      <BlurImage
         src={avatar}
         alt="Roberto Vázquez González"
         width={avatar.width}

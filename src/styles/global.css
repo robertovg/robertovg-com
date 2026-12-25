@@ -43,6 +43,30 @@ h1, h2, h3, h4, h5, h6, th, td, caption {
 /* prettier-ignore */
 img { border: 0; }
 
+/* Images with a blurred preview (BlurImage.astro). Without JavaScript the image
+   is always visible and there is no preview. */
+.blur-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.js .blur-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--preview) center / cover no-repeat;
+  transition: opacity 0.5s 0.25s;
+}
+.js .blur-image img {
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.js .blur-image.is-loaded::before { opacity: 0; }
+.js .blur-image.is-loaded img { opacity: 1; }
+.js .blur-image.is-cached::before,
+.js .blur-image.is-cached img { transition: none; }
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
