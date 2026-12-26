@@ -22,7 +22,7 @@ After some time using it I realize that, **why not to publish it in the <a href=
 
 Another thing was, it's good to learn and practice all this new technologies together in a real project so, but it is very selfish to keep all this code stored in my machine so..., **why not to publish the sources in a public repository of both the Chrome Extension and the BackendEnd needed to make <a href='http://www.last.fm/help/faq?category=Scrobbling' target='_blank' rel="nofollow noopener noreferrer">Scrobblings</a> work securely?** And again I also did it.
 
-* **AudioStation Steroids** Google Chrome Extension in this Github repository: <a href='https://github.com/robertovg/audiostation-steroids' target='_blank' rel="nofollow noopener noreferrer">https://github.com/robertovg/audiostation-steroids</a>.
-* **Steroids Gateway** a node.js backend created for security proposes on this repository: <a href='https://github.com/robertovg/steroids-gateway' target='_blank' rel="nofollow noopener noreferrer">https://github.com/robertovg/steroids-gateway</a>.
+* **AudioStation Steroids** Google Chrome Extension in this Github repository: [https://github.com/robertovg/audiostation-steroids](https://github.com/robertovg/audiostation-steroids).
+* **Steroids Gateway** a node.js backend created for security proposes on this repository: [https://github.com/robertovg/steroids-gateway](https://github.com/robertovg/steroids-gateway).
 
 The truth is that although I am not thoroughly proud of the result of this project, I am happy enough to show it. I hope that is useful.

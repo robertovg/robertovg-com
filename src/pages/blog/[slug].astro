@@ -1,0 +1,102 @@
+---
+import 'prismjs/themes/prism.css'
+import { getImage } from 'astro:assets'
+import { render } from 'astro:content'
+import BlurImage from '../../components/BlurImage.astro'
+import PostContent from '../../components/PostContent.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { formatDate, getExcerpt, getPublishedPosts } from '../../lib/posts'
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts()
+  return posts.map(post => ({
+    params: { slug: post.data.path.replace('/blog/', '') },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { title, date, featuredImage, tags } = post.data
+const { Content } = await render(post)
+const isoDate = date.toISOString().slice(0, 10)
+
+// Some networks do not accept webp, so the share image keeps its original format.
+const width = Math.min(1260, featuredImage.width)
+const height = Math.round((width * featuredImage.height) / featuredImage.width)
+const shareImage = await getImage({
+  src: featuredImage,
+  width,
+  height,
+  format: featuredImage.format,
+  layout: 'none',
+})
+---
+
+<BaseLayout
+  title={`${title} - Roberto Vázquez González Site`}
+  shareTitle={title}
+  description={getExcerpt(post.rendered?.html ?? '')}
+  image={{ src: shareImage.src, width, height, alt: title }}
+  type="article"
+  publishedTime={isoDate}
+  keywords={tags}
+>
+  <section class="post">
+    <h2 class="general__pageTitle">Blog Post</h2>
+    <BlurImage
+      class="post__cover"
+      src={featuredImage}
+      alt={title}
+      width={1260}
+      widths={[315, 630, 945, 1260, 1890, 2520]}
+      sizes="(max-width: 1260px) 100vw, 1260px"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <h1>{title}</h1>
+    <time datetime={isoDate}>{formatDate(date, 'short')}</time>
+    <div><PostContent><Content /></PostContent></div>
+    <a href="/blog/">Go back to the blog section.</a>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .post {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    h1 {
+      font-size: 1.5rem;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .post__cover {
+      margin-bottom: 1rem;
+      img {
+        max-height: 70vh;
+        object-fit: cover;
+      }
+    }
+    pre[class*='language-'] {
+      margin: 1rem auto;
+      width: 45em;
+      /* The padding of the block is 1em on each side. */
+      max-width: calc(100% - 2em);
+      max-height: 30rem;
+      overflow: auto;
+    }
+    :not(pre) > code {
+      padding: 0.1em;
+      border-radius: 0.3em;
+      background: #f5f2f0;
+      color: black;
+      font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+      font-size: 1em;
+      line-height: 1.5;
+      text-shadow: 0 1px white;
+      white-space: normal;
+    }
+  }
+</style>

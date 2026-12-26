@@ -1,0 +1,82 @@
+---
+import BlurImage from '../components/BlurImage.astro'
+import avatar from '../images/avatar.jpg'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="About - Roberto Vázquez González Site"
+>
+  <section class="about">
+    <h2 class="general__pageTitle">About me</h2>
+    <div class="about__avatar">
+      <BlurImage
+        src={avatar}
+        alt="Roberto Vázquez González"
+        width={avatar.width}
+        widths={[375, 750, 1125, 1550]}
+        sizes="(max-width: 23.5em) 100vw, (max-width: 48em) 50vw, 400px"
+        loading="eager"
+      />
+    </div>
+    <article>
+      I'm Roberto Vázquez González, a Software Engineer from southern Spain with more than
+      <mark> 15 years of professional experience</mark> building web applications, platforms and
+      developer tooling.
+    </article>
+    <article>
+      I'm a <mark>full-stack engineer</mark> with a particular passion for
+      <mark> frontend and UI/UX</mark>. I enjoy working across every part of a system, from
+      infrastructure, DevOps and backend services to the user interface, but I naturally gravitate
+      towards creating thoughtful user experiences, scalable frontend architectures and developer
+      tooling.
+    </article>
+    <article>
+      I currently work as a Senior Engineer at <mark>EverQuote</mark>, where I'm a key contributor
+      across multiple products and engineering initiatives. I ship features, build new products,
+      improve existing platforms and establish reusable engineering best practices across teams.
+      While my expertise lies in frontend architecture and developer experience, I contribute across
+      the stack wherever I can create the most value.
+    </article>
+    <article>
+      I've been working <mark>remotely full-time since January 2014</mark>, an experience that has
+      taught me the importance of communication, ownership and building software that scales not
+      only technically, but also across distributed teams.
+    </article>
+
+    <article>
+      Outside of work, you'll usually find me spending time with my family, surfing, playing guitar
+      or building side projects that let me explore new ideas and technologies.
+    </article>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .about {
+    .about__avatar {
+      width: 33%;
+      margin: 0 1rem 1rem 0;
+      float: left;
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    article {
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 48em) {
+      .about__avatar {
+        width: 50%;
+      }
+    }
+
+    @media (max-width: 23.5em) {
+      .about__avatar {
+        width: 100%;
+      }
+    }
+  }
+</style>

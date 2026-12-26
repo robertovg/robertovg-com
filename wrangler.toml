@@ -1,15 +1,15 @@
 name="robertovggatsbyjs"
-pages_build_output_dir="./public"
+pages_build_output_dir="./dist"
 compatibility_date="2025-01-01"
 
 [vars]
 # Set these in the Cloudflare dashboard or via wrangler secrets.
-# GATSBY_TURNSTILE_SITE_KEY = "your_turnstile_site_key"
+# PUBLIC_TURNSTILE_SITE_KEY = "your_turnstile_site_key"
 # TURNSTILE_SECRET_KEY = "your_turnstile_secret_key"
 # RESEND_API_KEY = "re_your_resend_api_key"
 # FROM_EMAIL = "Website <noreply@example.com>"
 # CONTACT_TO_EMAIL = "you@example.com"
 FROM_EMAIL="Roberto <contact@robertovg.com>"
 CONTACT_TO_EMAIL="contact@robertovg.com"
-GATSBY_TURNSTILE_SITE_KEY="0x4AAAAAADvgaZ8PDLx8YHin"
+PUBLIC_TURNSTILE_SITE_KEY="0x4AAAAAADvgaZ8PDLx8YHin"
 

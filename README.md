@@ -2,9 +2,9 @@
 
 My personal webpage, where I can post from time to time, have general information about my self and try some "React applied to public site" techniques.
 
-The code it-self is quite simple, just out of the box configuration from Gatsby, using some `graphql` queries to fetch images and blog posts and styling with `styled-components`.
+The code it-self is quite simple: static pages made with [Astro](https://astro.build/), blog posts in Markdown using a content collection and plain CSS. The only React component is the tool of the [Verifiable Bookmarklets](https://robertovg.com/projects/verifiable-bookmarklets/) page.
 
-Implemented with Gatsby using `gatsby-starter-default`, everything from there was coded from the scratch.
+It was first implemented with Gatsby, and moved to Astro 7 in December 2026.
 
 ## Local setup
 
@@ -12,7 +12,7 @@ This repo now uses `npm` as the package manager.
 
 ### Requirements
 
-- Node.js 22 or newer
+- Node.js 22.23.4 or newer (`.nvmrc` uses 24)
 - `npm`
 
 ### Install
@@ -39,6 +39,12 @@ npm start
 npm run build
 ```
 
+The site is generated in `dist/`. Use `npm run preview` to open it and `npm run check` to check the types.
+
+### Write a post
+
+Add a Markdown file to `src/posts` and its images to `src/posts/images`. The fields at the top of the file are described in `src/content.config.ts`.
+
 ## Deployment
 
 The site is intended to run on **Cloudflare Pages**.
@@ -59,7 +65,7 @@ The root `wrangler.toml` is included as a deployment reference for Pages builds 
 
 ### CSS grid Menu with Fullscreen overlay menu (pure css) for mobile
 
-Using [the check box hack](https://css-tricks.com/the-checkbox-hack/) but having also controlled this checkbox because of having multiple need to close it.
+Using [the check box hack](https://css-tricks.com/the-checkbox-hack/).
 
 ### Border Color For each page
 
@@ -71,11 +77,13 @@ To make this flexible padding compatible with the header ( which is sometimes fi
 
 ### Images rendering using sharp technique
 
-Using sharp image loading technique which is very easy with `Gatsby` when loading the images from `Graphql` queries using the plugin `gatsby-transformer-sharp`.
+The `Image` component from Astro uses sharp to create every size of each image in webp.
+
+`BlurImage.astro` shows a blurred preview of 20px, included in the HTML, until the image loads. Images inside posts get the same preview from the `image-previews` plugin in `astro.config.mjs`.
 
 ### Favicon
 
-I found this gatsby-plugin-favicon and is great.
+The icons are in `static/favicons`.
 
 ### Form
 
@@ -92,7 +100,7 @@ Required environment variables for Cloudflare:
 
 | Variable                    | Required          | Description                                                                   |
 | --------------------------- | ----------------- | ----------------------------------------------------------------------------- |
-| `GATSBY_TURNSTILE_SITE_KEY` | Yes in production | Public Turnstile site key used by the browser form                            |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Yes in production | Public Turnstile site key used by the browser form                            |
 | `TURNSTILE_SECRET_KEY`      | Yes in production | Turnstile secret key used by `/api/contact`                                   |
 | `RESEND_API_KEY`            | Yes in production | Resend API key used to send the contact email                                 |
 | `FROM_EMAIL`                | Yes in production | Sender address used by Resend, for example `Website <noreply@yourdomain.com>` |
@@ -106,18 +114,16 @@ Just used default system fonts approach described on [CSS tricks](https://css-tr
 
 ### Avoiding exploitation of the window.opener API.
 
-I found another magic plugin to avoid this problem and additionally process external native markdown links to a safe links using the proper solution (target='\_blank' rel="nofollow noopener noreferrer").
+A small Markdown plugin in `astro.config.mjs` processes the external links of the posts to safe links using the proper solution (target='\_blank' rel="nofollow noopener noreferrer").
 
 ### Comments
 
-Just [discuss](https://disqus.com) the official [disqus-react](https://github.com/disqus/disqus-react) component for the blog posts pages.
-
-ℹ️ Have disconnected the comments for now.
+There are no comments for now.
 
 ### Sitemap
 
-gatsby-plugin-sitemap
+`src/pages/sitemap.xml.ts`
 
 ### Feed
 
-gatsby-plugin-feed-generator
+`src/pages/feed.xml.ts` and `src/pages/feed.json.ts`

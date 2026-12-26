@@ -16,7 +16,7 @@ There is a great documentation in the official Openshift webpage and a huge comm
 
 # Prerequisites
 
-1.  The first thing you need to do it's to **create a new an Openshift account** in <a href='https://www.openshift.com/' target='_blank' rel="nofollow noopener noreferrer">www.openshift.com/</a>.
+1.  The first thing you need to do it's to **create a new an Openshift account** in [www.openshift.com/](https://www.openshift.com/).
 2.  Then you need to have **installed the <a href='https://www.openshift.com/developers/rhc-client-tools-install' target='_blank' rel="nofollow noopener noreferrer">OpenShift Client Tools (rhc)</a>**. You will previously need to have installed git and ruby to execute rhc, but the instructions below will also help with that.
 3.  To **configure your local rhc** installation Openshift provides an easy to use command to generate all the configuration. The configuration will be stored in `~/.openshift/express.conf` file. The command to start with the wizard configuration is: `$rhc setup`.
 
