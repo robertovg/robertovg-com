@@ -40,20 +40,14 @@ Running my own fork of [second-brain-cloudflare](https://github.com/rahilp/secon
 4. **Accessible the way I already work.** It ships with a PWA that works on both mobile and desktop, so I can check or jot down a quick entry without opening a terminal, organized by projects and simple tags like `#idea` and `#task`.
 5. **Moldable.** Because it is an MIT-licensed codebase running from [my own fork](https://github.com/robertovg/second-brain-cloudflare), when something small is missing I don't have to wait on someone else's roadmap.
 
-## Making it mine: two small additions (and what migration uncovered)
+## Making it mine: two small contributions
 
-When I migrated my memories from Grok Bot into Second Brain, I ran into something uncomfortable: I uncovered a huge pile of half-started tasks I had never finished.
+While using it every day I missed two things, so I built them and proposed them to the project. Both are already part of it:
 
-It is a very common side effect of working with AI. AI gives you so much speed that you start an idea, get halfway through exploring it, or don't quite hit the output you expected, and instead of closing the loop you iterate sideways or jump to the next shiny thing. When those tasks live buried inside chat threads or unstructured memory dumps, they quietly pile up.
+- **A Kanban view over `#task` entries** ([PR #471](https://github.com/rahilp/second-brain-cloudflare/pull/471)). It groups tasks into `To Do`, `In Progress`, `In Review`, `Blocked`, and `Done`, with drag-and-drop on desktop and mobile support. Seeing my tasks on a board changed how I triage AI-assisted work: I can immediately spot what I actually want to discard and what only needs the last 10% to ship.
+- **Optional clickable links** ([PR #472](https://github.com/rahilp/second-brain-cloudflare/pull/472)). URLs inside memories stay plain text by default, with an opt-in toggle that renders `http` and `https` links safely without opening XSS holes.
 
-That is why owning the code mattered right away. I built two small features in my fork and proposed them upstream. Both are now merged into the original project, so you get them without using my fork, and you can switch either of them in `Settings -> This app`:
-
-- **A Kanban view over `#task` entries** ([merged in PR #471](https://github.com/rahilp/second-brain-cloudflare/pull/471)). It groups tasks into `To Do`, `In Progress`, `In Review`, `Blocked`, and `Done`, with drag-and-drop on desktop and mobile support. Looking at my migrated tasks on a board changed how I triage AI-assisted work: I can immediately spot what I actually want to discard and what only needs the last 10% to ship.
-- **Optional clickable links** ([merged in PR #472](https://github.com/rahilp/second-brain-cloudflare/pull/472)). URLs inside memories stay plain text by default, with an opt-in toggle that renders `http` and `https` links safely without opening XSS holes.
-
-That makes me one of the project's contributors, which I'm happy about. The [announcement of the Second Brain 4.2 launch on Product Hunt](https://github.com/rahilp/second-brain-cloudflare/discussions/479) thanks everyone who helped ship it, me included.
-
-Neither feature is revolutionary, and that's the point. Small, boring quality-of-life tweaks are what turn a neat open-source project into a tool you actually open every day.
+What I liked most was how welcoming the community is. They let me bring my own ideas into the product, and that made me feel part of it. Both features came with the [4.2 release](https://github.com/rahilp/second-brain-cloudflare/discussions/479), which I'm happy to have contributed to.
 
 ## The safety net: daily Markdown backup and read-only Obsidian
 
@@ -61,7 +55,7 @@ Even when you self-host on your own Cloudflare account, you still don't want you
 
 To avoid that, a daily GitHub Action runs in a private repository. It exports the full JSON backup from Cloudflare and regenerates a read-only Markdown `vault/` with `[[wikilinks]]`, `tasks.md`, `ideas.md`, `projects/`, and `memories/`.
 
-That vault gives me a clean offline reading layer in Obsidian on Mac and iPhone (for local search, graph browsing, or an extra Kanban view) while keeping one strict rule: **Cloudflare remains the single source of truth for writes.** Keeping the Obsidian vault read-only avoids two-way sync conflicts while guaranteeing that, if I ever walk away from Cloudflare tomorrow, my entire agent memory is already sitting in plain Markdown files I own.
+That vault gives me a clean offline reading layer in Obsidian on Mac and iPhone (for local search or graph browsing) while keeping one strict rule: **Cloudflare remains the single source of truth for writes.** Keeping the Obsidian vault read-only avoids two-way sync conflicts while guaranteeing that, if I ever walk away from Cloudflare tomorrow, my entire agent memory is already sitting in plain Markdown files I own.
 
 ## How to set this up yourself
 
@@ -69,7 +63,7 @@ If you want to replicate this approach without building anything from scratch, t
 
 1. **Deploy Second Brain to your Cloudflare account.** Start with the [Setup Guide](https://github.com/rahilp/second-brain-cloudflare/wiki/Setup-Guide) (or fork [rahilp/second-brain-cloudflare](https://github.com/rahilp/second-brain-cloudflare) first if you plan to customize the UI). You can use the desktop app, the one-click [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/rahilp/second-brain-cloudflare) button, or deploy manually with Wrangler. Set your `AUTH_TOKEN` during setup.
 2. **Connect your AI clients via MCP.** Point Claude, ChatGPT, Codex, Cursor, or your hosted agents to `https://YOUR-WORKER-URL/mcp` following the [Connect to AI Clients guide](https://github.com/rahilp/second-brain-cloudflare/wiki/Connect-to-AI-Clients).
-3. **Create one private GitHub repository for backups, infra notes, and your vault.** Add two repository secrets: `SECOND_BRAIN_URL` (your Worker URL) and `SECOND_BRAIN_AUTH_TOKEN` (your `AUTH_TOKEN`). Add a small `scripts/export_to_vault.py` script to turn the JSON export into Markdown files under `vault/`, and drop this workflow in `.github/workflows/backup-cloudflare.yml`:
+3. **Create one private GitHub repository for backups, infra notes, and your vault.** Add two repository secrets: `SECOND_BRAIN_URL` (your Worker URL) and `SECOND_BRAIN_AUTH_TOKEN` (your `AUTH_TOKEN`). Add a small `scripts/export_to_vault.py` script to turn the [JSON export](https://github.com/rahilp/second-brain-cloudflare/wiki/API-Reference#get-export) into Markdown files under `vault/`, and drop this workflow in `.github/workflows/backup-cloudflare.yml`:
 
 ```yaml
 name: Backup Cloudflare Second Brain
