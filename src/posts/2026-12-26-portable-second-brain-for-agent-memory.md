@@ -38,7 +38,7 @@ Running my own fork of [second-brain-cloudflare](https://github.com/rahilp/secon
 2. **Built on pieces that already work.** Under the hood it uses Cloudflare Workers, D1, Vectorize, and Workers AI (`bge-small-en-v1.5`, keeping the core layer in English). I didn't have to build semantic search or an MCP server from scratch.
 3. **No extra subscription.** My current workload fits comfortably inside Cloudflare's free tier.
 4. **Accessible the way I already work.** It ships with a PWA that works on both mobile and desktop, so I can check or jot down a quick entry without opening a terminal, organized by projects and simple tags like `#idea` and `#task`.
-5. **Moldable.** Because it is an MIT-licensed codebase running from [my own fork](https://github.com/robertovg/second-brain-cloudflare), when something small is missing I don't have to wait on someone else's roadmap.
+5. **Moldable.** Because it is an MIT-licensed codebase, when something small is missing I don't have to wait on someone else's roadmap.
 
 ## Making it mine: two small contributions
 
