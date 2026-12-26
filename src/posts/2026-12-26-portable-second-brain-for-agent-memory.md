@@ -152,4 +152,4 @@ Models, agents, and pricing tiers are going to keep shifting every few months. I
 
 Right now, Second Brain configured like this (Cloudflare on the free tier, daily GitHub Markdown backups, and read-only Obsidian access) is the free, surprisingly solid formula that lets me move fast across my side projects while still feeling like I'm walking on safe ground.
 
-<blockquote class='pull-right'>Image by Unsplash user <a href='https://unsplash.com/photos/lRoX0shwjUQ' target='_blank' rel="nofollow noopener noreferrer">Jan Antonin Kolar</a> <cite title='Unsplash license'>used under the Unsplash license.</cite></blockquote>
+<blockquote class='pull-right'>Image by Pexels user <a href='https://www.pexels.com/photo/brown-wooden-wall-mounted-rack-6550462/' target='_blank' rel="nofollow noopener noreferrer">Tima Miroshnichenko</a> <cite title='Pexels license'>used under the Pexels license.</cite></blockquote>
