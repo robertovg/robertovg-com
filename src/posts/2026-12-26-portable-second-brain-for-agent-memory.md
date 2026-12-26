@@ -32,7 +32,7 @@ I didn't want another subscription, and I didn't want to hand my working memory 
 
 ## Why Second Brain on Cloudflare fit
 
-Running my own fork of [second-brain-cloudflare](https://github.com/rahilp/second-brain-cloudflare) hit the right balance for five practical reasons:
+Self-hosting [second-brain-cloudflare](https://github.com/rahilp/second-brain-cloudflare) hit the right balance for five practical reasons:
 
 1. **Private and under my control.** Everything runs inside my own Cloudflare account. Agents connect to a remote `/mcp` endpoint protected by an `AUTH_TOKEN`, so Claude, ChatGPT, Codex, Cursor, and other MCP-capable clients can read and write to the same memory layer.
 2. **Built on pieces that already work.** Under the hood it uses Cloudflare Workers, D1, Vectorize, and Workers AI (`bge-small-en-v1.5`, keeping the core layer in English). I didn't have to build semantic search or an MCP server from scratch.
