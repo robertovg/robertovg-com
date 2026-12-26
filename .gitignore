@@ -1,10 +1,12 @@
-# Project dependencies
-# https://www.npmjs.org/doc/misc/npm-faq.html#should-i-check-my-node_modules-folder-into-git
+# Dependencies
 node_modules
+# Build output and caches
+dist/
+.astro/
+.wrangler/
+# Old Gatsby output, it can still be in existing checkouts
 .cache/
-.vscode/
-# Build directory
 public/
+.vscode/
 .DS_Store
-yarn-error.log
 .env

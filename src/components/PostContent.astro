@@ -1,0 +1,10 @@
+---
+// Links the images of a post to their full size version.
+const html = await Astro.slots.render('default')
+const linked = html.replace(
+  /<a class="blur-image"([^>]*)>(<img[^>]*? src="([^"]+)"[^>]*>)<\/a>/g,
+  '<a class="blur-image" href="$3" target="_blank" rel="noopener"$1>$2</a>',
+)
+---
+
+<Fragment set:html={linked} />
