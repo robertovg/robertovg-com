@@ -33,3 +33,7 @@ Then later, of course, I arrived at the point of having to deploy the site and y
 I'll update if I have to change my page engine again, but honestly, I'm keen to try out the possibilities we could get with this stack, and this blog is just the beginning.
 
 Additionally I prepared a README file in the [website repo](https://github.com/robertovg/robertovgGatsbyjs) to explain the problems and the solutions I implemented in the site, just if someone is interested, I will continue updating it while I update the page.
+
+---
+
+**Update (2026-12-26):** I said I'd update this post if I had to change my page engine again, and here I am. This site is now built with [Astro](https://astro.build/) and deployed on [Cloudflare Pages](https://pages.cloudflare.com). Gatsby served me well for more than 8 years, but I was still on its first version, and its old dependencies had security alerts I couldn't fix without leaving it. The design and the URLs are still the same, and the [website repo](https://github.com/robertovg/robertovg-com) has the current code. I'm keeping the rest of the post as I wrote it in 2018.
