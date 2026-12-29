@@ -6,7 +6,7 @@ import { projects } from '../../../lib/projects'
 const contactEmail = 'whatsinJSON@robertovg.com'
 const privacyUrl = 'https://robertovg.com/projects/whatsinjson/privacy/'
 const endings =
-  '.json, .geojson, .topojson, .har, .ipynb, .webmanifest, .gltf, .jsonl, .ndjson, .jsonc, .json5, .msgpack, .mpk, .cbor'
+  '.json, .geojson, .topojson, .har, .ipynb, .webmanifest, .gltf, .jsonl, .ndjson, .jsonc, .json5, .msgpack, .mpk, .cbor, .yaml, .yml, .toml, .xml'
 ---
 
 <WhatsInJSONLayout
@@ -19,8 +19,8 @@ const endings =
     <section id="en" lang="en">
       <h1>WhatsInJSON support</h1>
       <p>
-        WhatsInJSON shows what is inside a JSON or similar file, on iPhone, iPad and Mac. Questions,
-        bugs or ideas: write to{' '}
+        WhatsInJSON shows what is inside a JSON, YAML, TOML, XML or similar file, on iPhone, iPad
+        and Mac. Questions, bugs or ideas: write to{' '}
         <strong>
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </strong>. I read every message and reply as soon as I can.
@@ -82,7 +82,7 @@ const endings =
         off in Settings.
       </p>
 
-      <h3>It says my file isn&apos;t valid JSON</h3>
+      <h3>It says my file has a mistake</h3>
       <p>
         The file has a mistake in its format, and the message tells you on which line. If it was
         made by another app, try exporting it again.
@@ -104,8 +104,8 @@ const endings =
     <section id="es" lang="es">
       <h1>Soporte de WhatsInJSON</h1>
       <p>
-        WhatsInJSON enseña qué hay dentro de un archivo JSON o similar, en iPhone, iPad y Mac. Para
-        dudas, errores o ideas, escribe a{' '}
+        WhatsInJSON enseña qué hay dentro de un archivo JSON, YAML, TOML, XML o similar, en iPhone,
+        iPad y Mac. Para dudas, errores o ideas, escribe a{' '}
         <strong>
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </strong>. Leo todos los mensajes y respondo lo antes posible.
@@ -166,7 +166,7 @@ const endings =
         Ajustes.
       </p>
 
-      <h3>Dice que mi archivo no es un JSON válido</h3>
+      <h3>Dice que mi archivo tiene un error</h3>
       <p>
         El archivo tiene un error de formato, y el mensaje indica en qué línea. Si lo creó otra
         aplicación, prueba a exportarlo otra vez.

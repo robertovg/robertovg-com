@@ -35,6 +35,9 @@ const formats = [
   { ending: 'json5', name: 'JSON5', text: 'JSON that is easier to write by hand, with comments and fewer quotes.' },
   { ending: 'msgpack', name: 'MessagePack', text: 'The same as JSON, but compact and made for programs. Without an app like this it can’t be read.' },
   { ending: 'cbor', name: 'CBOR', text: 'Compact data used by devices and security keys. Without an app like this it can’t be read.' },
+  { ending: 'yaml', name: 'YAML', text: 'Settings written so that people can read them. Common in servers and automations.' },
+  { ending: 'toml', name: 'TOML', text: 'The settings of a program, in sections. Common in software projects.' },
+  { ending: 'xml', name: 'XML', text: 'Data between tags, as in web pages. Common in invoices, news feeds and office programs.' },
 ]
 
 const screenshots = [
@@ -168,7 +171,7 @@ const shareImage = await getImage({
 
         <section class="wij__formats">
           <h2>Not only JSON</h2>
-          <p>It opens similar files too. Tap one to see what it is.</p>
+          <p>It opens YAML, TOML, XML and other files too. Tap one to see what it is.</p>
           <div class="wij__endings">
             {formats.map((format, index) => (
               <button

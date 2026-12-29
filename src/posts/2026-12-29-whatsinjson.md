@@ -28,7 +28,7 @@ From there you open what you care about, or search for it.
 
 The part I think is most useful is comparing. Give it two versions of the same file and it tells you what is new, what is gone and which values changed. The order of things or the spaces between them don't count, because they don't mean anything to a person.
 
-It also opens files that are JSON under another name, or close to it: GeoJSON, HAR, Jupyter notebooks, JSON Lines, JSON5, MessagePack and a few more.
+It also opens files that are JSON under another name, or close to it: GeoJSON, HAR, Jupyter notebooks, JSON Lines, JSON5, MessagePack and a few more. And it reads YAML, TOML and XML, which are written in another way but hold the same kind of thing: data with parts inside.
 
 ## AI, but not for the numbers
 
