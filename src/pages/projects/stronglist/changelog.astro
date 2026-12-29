@@ -1,13 +1,14 @@
 ---
-import StrongListDocument from '../../../components/StrongListDocument.astro'
-import BaseLayout from '../../../layouts/BaseLayout.astro'
+import ProjectDocument from '../../../components/ProjectDocument.astro'
+import StrongListLayout from '../../../layouts/StrongListLayout.astro'
+import { projects } from '../../../lib/projects'
 ---
 
-<BaseLayout
-  title="StrongList updates - Roberto Vázquez González Site"
+<StrongListLayout
+  title="StrongList updates"
   description="What changed in each version of the StrongList iOS app. English and Spanish."
 >
-  <StrongListDocument heading="StrongList updates">
+  <ProjectDocument heading="StrongList updates" project={projects.stronglist}>
 
     <section id="en" lang="en">
       <h1>StrongList updates</h1>
@@ -233,5 +234,5 @@ import BaseLayout from '../../../layouts/BaseLayout.astro'
       <h2>Versión 1.0</h2>
       <p>6 de noviembre de 2026. Primera versión en el App Store.</p>
     </section>
-  </StrongListDocument>
-</BaseLayout>
+  </ProjectDocument>
+</StrongListLayout>

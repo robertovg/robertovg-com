@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css'
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import SEO, { type Props as SEOProps } from '../components/SEO.astro'
@@ -11,6 +13,8 @@ interface Props extends SEOProps {
   noindex?: boolean
   /** Extra keywords, added before the default ones. */
   keywords?: string[]
+  /** Look of a project with its own identity. Its styles live in src/styles/brands. */
+  brand?: { name: string; themeColor: { light: string; dark: string }; icon: ImageMetadata }
 }
 
 const GA_MEASUREMENT_ID = 'G-EF5D749TST'
@@ -29,8 +33,12 @@ const defaultKeywords = [
   'redux-saga',
 ]
 
-const { title, noindex = false, keywords = [], ...seo } = Astro.props
+const { title, noindex = false, keywords = [], brand, ...seo } = Astro.props
 const actualPage = getActualPage(Astro.url.pathname)
+
+const brandIcon = async (size: number) =>
+  brand && (await getImage({ src: brand.icon, width: size, height: size, format: 'png', layout: 'none' })).src
+const [touchIcon, tabIcon] = await Promise.all([brandIcon(180), brandIcon(64)])
 ---
 
 <!doctype html>
@@ -43,10 +51,24 @@ const actualPage = getActualPage(Astro.url.pathname)
     <meta name="keywords" content={[...keywords, ...defaultKeywords].join(', ')} />
     <SEO {...seo} />
     <link rel="manifest" href="/favicons/manifest.json" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
-    <link rel="shortcut icon" href="/favicons/favicon.ico" />
+    {
+      brand ? (
+        <>
+          <meta name="color-scheme" content="light dark" />
+          <meta name="theme-color" media="(prefers-color-scheme: light)" content={brand.themeColor.light} />
+          <meta name="theme-color" media="(prefers-color-scheme: dark)" content={brand.themeColor.dark} />
+          <link rel="apple-touch-icon" sizes="180x180" href={touchIcon} />
+          <link rel="icon" type="image/png" sizes="64x64" href={tabIcon} />
+        </>
+      ) : (
+        <>
+          <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+          <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+          <link rel="shortcut icon" href="/favicons/favicon.ico" />
+        </>
+      )
+    }
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
     <link rel="alternate" type="application/json" href="/feed.json" />
@@ -87,7 +109,7 @@ const actualPage = getActualPage(Astro.url.pathname)
       )
     }
   </head>
-  <body>
+  <body class:list={brand && ['brand', `brand-${brand.name}`]}>
     <div
       class="page-background"
       style={`--page-gradient-top: ${actualPage.gradientTop}; --page-gradient-bottom: ${actualPage.gradientBottom}`}

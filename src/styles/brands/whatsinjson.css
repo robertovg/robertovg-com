@@ -1,0 +1,77 @@
+/* WhatsInJSON: a white sheet over yellow. Colors and motion from the app. */
+.brand-whatsinjson {
+  --brand-bg: #ffd23f;
+  /* The yellow a shade away that the app keeps for its top row. */
+  --brand-bar: #f2c73c;
+  --brand-surface: #fff;
+  --brand-ink: #2b1d0e;
+  --brand-quiet: #6b5a48;
+  --brand-accent: #b3301a;
+  --brand-link: #b3301a;
+  --brand-line: #f0e8d8;
+  --brand-font: 'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --brand-title-font: var(--brand-font);
+  --brand-width: 1120px;
+  --brand-gutter: 24px;
+
+  --row-base: #fff6d6;
+  --row-fill: #ffd23f;
+  --row-quiet: #5c4a35;
+  --guide: #f0dca0;
+  --title: #2b1d0e;
+  --index: #fff;
+  --new: #e3f1d6;
+  --new-text: #1f5a2a;
+  --gone-line: #cf8a7a;
+  --gone-text: #8a2413;
+  /* The one movement of the app: quick to start, soft to stop. */
+  --pour: cubic-bezier(0.3, 0.9, 0.25, 1);
+  /* The yellow left on each side of the white sheet. */
+  --sheet-edge: 10px;
+
+  font-weight: 500;
+
+  @media (prefers-color-scheme: dark) {
+    --brand-bg: #3a2a08;
+    --brand-bar: #463614;
+    --brand-surface: #17110a;
+    --brand-ink: #fff3d6;
+    --brand-quiet: #cdb98c;
+    --brand-accent: #ff9c80;
+    --brand-link: #ff9c80;
+    --brand-line: #3a2f1c;
+    --row-base: #2c2111;
+    --row-fill: #7d5c00;
+    --row-quiet: #f0dfb4;
+    --guide: #5a4516;
+    --title: #ffd23f;
+    --index: #17110a;
+    --new: #24381f;
+    --new-text: #aadd9f;
+    --gone-line: #8f5145;
+    --gone-text: #ffab9a;
+  }
+
+  h1,
+  h2 {
+    color: var(--title);
+  }
+
+  .sheet {
+    margin: 0 var(--sheet-edge);
+    border-radius: 32px 32px 0 0;
+    background: var(--brand-surface);
+  }
+
+  .footer {
+    margin: 0 var(--sheet-edge);
+    background: var(--brand-surface);
+    &:hover {
+      background: var(--brand-surface);
+    }
+  }
+
+  @media (min-width: 48.01em) {
+    --sheet-edge: 16px;
+  }
+}

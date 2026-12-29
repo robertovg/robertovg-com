@@ -1,0 +1,91 @@
+---
+interface Props {
+  app: string
+  /** Link to the listing. While it is empty the badge is shown as "Coming soon". */
+  url?: string
+}
+
+const { app, url } = Astro.props
+
+// Apple logo paths from the SongForm site's AppStoreBadge component.
+const appleLogoPaths = [
+  [
+    'M14.98 11.7c-.02-2.3 1.87-3.4 1.96-3.47-1.07-1.57-2.73-1.78-3.32-1.8-1.41-.14-2.',
+    '76.83-3.47.83-.72 0-1.83-.81-3.01-.79C5.5 6.5 3.96 7.53 3.1 9.1c-1.76 3.06-.45 7',
+    '.58 1.26 10.06.84 1.22 1.84 2.58 3.15 2.53 1.27-.05 1.74-.82 3.28-.82 1.52 0 1.9',
+    '5.82 3.28.79 1.36-.02 2.22-1.22 3.05-2.44.97-1.4 1.36-2.77 1.38-2.84-.03-.01-2.6',
+    '4-1.01-2.67-4.01z',
+  ].join(''),
+  [
+    'M12.7 3.8c.7-.85 1.17-2.02 1.04-3.2-1 .04-2.23.67-2.95 1.5-.64.74-1.2 1.93-1.05 ',
+    '3.07 1.12.09 2.26-.57 2.96-1.37z',
+  ].join(''),
+]
+
+const Tag = url ? 'a' : 'span'
+const attributes = url
+  ? {
+      href: url,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      'aria-label': `Download ${app} on the App Store`,
+    }
+  : { role: 'img' as const, 'aria-label': `${app} is coming soon to the App Store` }
+---
+
+<Tag class:list={['app-badge', { 'is-soon': !url }]} {...attributes}>
+  <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true">
+    {appleLogoPaths.map(d => <path d={d} />)}
+  </svg>
+  <span>
+    <span class="app-badge__label">{url ? 'Download on the' : 'Coming soon to the'}</span>
+    <span class="app-badge__title">App Store</span>
+  </span>
+</Tag>
+
+<style is:global>
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 9px 20px;
+    border-radius: 14px;
+    background: var(--brand-ink);
+    color: var(--brand-surface);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 0.3s;
+    svg {
+      flex: 0 0 auto;
+      fill: currentColor;
+    }
+    &:is(a):hover {
+      background: color-mix(in srgb, var(--brand-ink) 86%, var(--brand-accent));
+    }
+    &:is(a):active {
+      transform: scale(0.975);
+    }
+    /* Not on the App Store yet: muted, and it is not a link. */
+    &.is-soon {
+      background: color-mix(in srgb, var(--brand-ink) 10%, transparent);
+      color: var(--brand-ink);
+    }
+  }
+
+  .app-badge__label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .app-badge__title {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+</style>

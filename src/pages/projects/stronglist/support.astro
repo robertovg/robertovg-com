@@ -1,17 +1,18 @@
 ---
-import StrongListDocument from '../../../components/StrongListDocument.astro'
-import BaseLayout from '../../../layouts/BaseLayout.astro'
+import ProjectDocument from '../../../components/ProjectDocument.astro'
+import StrongListLayout from '../../../layouts/StrongListLayout.astro'
+import { projects } from '../../../lib/projects'
 
 const contactEmail = 'stronglist@robertovg.com'
 const privacyUrl = 'https://robertovg.com/projects/stronglist/privacy'
 ---
 
-<BaseLayout
-  title="StrongList support - Roberto Vázquez González Site"
+<StrongListLayout
+  title="StrongList support"
   description="Support for the StrongList iOS app. English and Spanish."
   noindex
 >
-  <StrongListDocument heading="StrongList support">
+  <ProjectDocument heading="StrongList support" project={projects.stronglist}>
 
     <section id="en" lang="en">
       <h1>StrongList support</h1>
@@ -228,5 +229,5 @@ const privacyUrl = 'https://robertovg.com/projects/stronglist/privacy'
         también la carpeta StrongList en Archivos › iCloud Drive.
       </p>
     </section>
-  </StrongListDocument>
-</BaseLayout>
+  </ProjectDocument>
+</StrongListLayout>
