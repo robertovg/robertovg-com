@@ -18,6 +18,7 @@
   --grid-line: rgba(23, 43, 46, 0.055);
 
   --brand-tick: #fff;
+  --brand-hole: #d9d3c6;
   --brand-shape: #4f6633;
 
   @media (prefers-color-scheme: dark) {
@@ -30,6 +31,7 @@
     --brand-line: rgba(241, 237, 229, 0.16);
     --brand-moss: #a2b46d;
     --brand-tick: #172b2e;
+    --brand-hole: #101f21;
     --brand-shape: #a2b46d;
     --grid-line: rgba(241, 237, 229, 0.05);
   }
@@ -41,26 +43,33 @@
       var(--brand-bg);
   }
 
-  /* A page of the notebook, with the three rings of the logo on its side. */
+  /* A page of the notebook: punched holes down its side, with the rings of the logo through them. */
   .sheet {
     position: relative;
     box-sizing: border-box;
-    padding: 2.75rem 3rem;
+    padding: 2.75rem 3rem 2.75rem 3.75rem;
     border-radius: 24px;
     background: var(--brand-surface);
     box-shadow: 0 1px 4px rgba(23, 43, 46, 0.12);
-    &::before {
+    &::before,
+    &::after {
       content: '';
       position: absolute;
-      top: 48px;
-      left: -12px;
-      width: 24px;
-      height: 80px;
-      background: repeating-linear-gradient(var(--brand-ink) 0 8px, transparent 8px 36px);
-      /* Round ends for the rings. */
-      mask: radial-gradient(circle 4px at 4px 4px, #000 98%, transparent) 0 0 / 100% 36px,
-        radial-gradient(circle 4px at 20px 4px, #000 98%, transparent) 0 0 / 100% 36px,
-        linear-gradient(#000 0 0) center / 16px 100% no-repeat;
+      top: 28px;
+      bottom: 28px;
+      left: -11px;
+      width: 36px;
+      pointer-events: none;
+    }
+    /* "round" fits a whole number of holes and rings to any height. */
+    &::before {
+      background: radial-gradient(circle at 27px 50%, var(--brand-hole) 6.5px, transparent 7px) 0 0 /
+        100% 34px round;
+    }
+    &::after {
+      background: var(--brand-ink);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='34'%3E%3Cpath d='M27 17C22 10.5 8 10.5 4 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+        0 0 / 100% 34px round;
     }
   }
 
@@ -82,7 +91,7 @@
 
   @media (max-width: 48em) {
     .sheet {
-      padding: 2rem 1.5rem;
+      padding: 2rem 1.25rem 2rem 2.5rem;
     }
   }
 
