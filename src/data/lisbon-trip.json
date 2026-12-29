@@ -1,0 +1,130 @@
+{
+  "trip": "Lisbon in spring",
+  "departure": "2027-04-16",
+  "people": 2,
+  "days": [
+    {
+      "name": "Day 1",
+      "date": "2027-04-16",
+      "visits": [
+        {
+          "name": "Torre de Belém",
+          "type": "landmark",
+          "time": "10:00",
+          "price": 8,
+          "area": "Belém",
+          "notes": "Book ahead and get there a little early."
+        },
+        {
+          "name": "Pastéis de Belém",
+          "type": "food",
+          "time": "11:30",
+          "price": 6.5,
+          "area": "Belém",
+          "notes": "Book ahead and get there a little early."
+        },
+        {
+          "name": "Mosteiro dos Jerónimos",
+          "type": "landmark",
+          "time": "12:30",
+          "price": 18,
+          "area": "Belém",
+          "notes": "Book ahead and get there a little early."
+        }
+      ]
+    },
+    {
+      "name": "Day 2",
+      "date": "2027-04-17",
+      "visits": [
+        {
+          "name": "LX Factory",
+          "type": "shopping",
+          "time": "17:00",
+          "price": 0,
+          "area": "Alcântara",
+          "notes": "Book ahead and get there a little early."
+        },
+        {
+          "name": "Castelo de São Jorge",
+          "type": "landmark",
+          "time": "09:30",
+          "price": 15,
+          "area": "Alfama",
+          "notes": "Book ahead and get there a little early."
+        },
+        {
+          "name": "Tram 28",
+          "type": "transport",
+          "time": "12:00",
+          "price": 3.2,
+          "area": "Graça",
+          "notes": "Book ahead and get there a little early."
+        }
+      ]
+    },
+    {
+      "name": "Day 3",
+      "date": "2027-04-18",
+      "visits": [
+        {
+          "name": "Miradouro da Graça",
+          "type": "viewpoint",
+          "time": "19:15",
+          "price": 0,
+          "area": "Graça",
+          "notes": "Book ahead and get there a little early."
+        },
+        {
+          "name": "Oceanário",
+          "type": "museum",
+          "time": "10:30",
+          "price": 25,
+          "area": "Parque das Nações",
+          "notes": "Book ahead and get there a little early."
+        },
+        {
+          "name": "Time Out Market",
+          "type": "food",
+          "time": "14:00",
+          "price": 22,
+          "area": "Cais do Sodré",
+          "notes": "Book ahead and get there a little early."
+        }
+      ]
+    }
+  ],
+  "flights": [
+    {
+      "name": "Madrid to Lisbon",
+      "date": "2027-04-16T08:20:00",
+      "seats": [
+        "12A",
+        "12B"
+      ],
+      "price": 84.5
+    },
+    {
+      "name": "Lisbon to Madrid",
+      "date": "2027-04-18T21:05:00",
+      "seats": [
+        "14C",
+        "14D"
+      ],
+      "price": 84.5
+    }
+  ],
+  "hotel": {
+    "name": "Casa do Rio",
+    "nights": 2,
+    "price": 190,
+    "breakfast": true
+  },
+  "packing": [
+    "Passport",
+    "Camera",
+    "Comfortable shoes",
+    "Raincoat",
+    "Charger"
+  ]
+}

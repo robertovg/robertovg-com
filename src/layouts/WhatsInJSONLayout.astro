@@ -1,0 +1,15 @@
+---
+import '@fontsource-variable/nunito'
+import '../styles/brands/brand.css'
+import '../styles/brands/whatsinjson.css'
+import type { ComponentProps } from 'astro/types'
+import icon from '../images/whatsinjson/app-icon.png'
+import BaseLayout from './BaseLayout.astro'
+
+type Props = Omit<ComponentProps<typeof BaseLayout>, 'brand'>
+---
+
+<BaseLayout {...Astro.props} brand={{ name: 'whatsinjson', themeColor: { light: '#f2c73c', dark: '#463614' }, icon }}>
+  <slot name="head" slot="head" />
+  <slot />
+</BaseLayout>

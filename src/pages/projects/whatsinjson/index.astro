@@ -1,0 +1,795 @@
+---
+import { getImage, Image } from 'astro:assets'
+import AppStoreBadge from '../../../components/AppStoreBadge.astro'
+import JsonRows from '../../../components/JsonRows.astro'
+import trip from '../../../data/lisbon-trip.json'
+import screenCompare from '../../../images/whatsinjson/screen-compare.png'
+import screenFormats from '../../../images/whatsinjson/screen-formats.png'
+import screenInside from '../../../images/whatsinjson/screen-inside.png'
+import screenMac from '../../../images/whatsinjson/screen-mac.png'
+import screenSearch from '../../../images/whatsinjson/screen-search.png'
+import WhatsInJSONLayout from '../../../layouts/WhatsInJSONLayout.astro'
+import { readTree } from '../../../lib/jsonTree'
+import { projects } from '../../../lib/projects'
+import shareImageFile from '../../../posts/images/whatsinjson.png'
+
+// The App Store URL and ID of WhatsInJSON. While they are empty the page shows a
+// "Coming soon" badge and no smart banner.
+const APP_STORE_URL = ''
+const APP_STORE_ID = ''
+
+const tree = readTree(trip)
+const biggest = tree.parts.reduce((a, b) => (b.width > a.width ? b : a))
+
+// The same explanations the app gives when a format is tapped.
+const formats = [
+  { ending: 'json', name: 'JSON', text: 'The most common way for apps and websites to save and send data.' },
+  { ending: 'geojson', name: 'GeoJSON', text: 'Places on a map: points, routes and areas, with what is known about each one.' },
+  { ending: 'topojson', name: 'TopoJSON', text: 'Maps such as countries or provinces, saved so that they take up less.' },
+  { ending: 'har', name: 'HAR', text: 'Everything a browser loaded when visiting a website. It can include passwords, so take care who you share it with.' },
+  { ending: 'ipynb', name: 'Jupyter Notebook', text: 'A notebook that mixes notes, code and results. Common in science and data analysis.' },
+  { ending: 'webmanifest', name: 'Web App Manifest', text: 'The name, icons and colors of a website that can be installed as an app.' },
+  { ending: 'gltf', name: 'glTF', text: 'A 3D model. Here you see the data it is made of, not the drawing.' },
+  { ending: 'jsonl', name: 'JSON Lines', text: 'One piece of data on each line. Common in activity logs and very long lists.' },
+  { ending: 'jsonc', name: 'JSONC', text: 'JSON with comments. Some programs keep their settings in it.' },
+  { ending: 'json5', name: 'JSON5', text: 'JSON that is easier to write by hand, with comments and fewer quotes.' },
+  { ending: 'msgpack', name: 'MessagePack', text: 'The same as JSON, but compact and made for programs. Without an app like this it can’t be read.' },
+  { ending: 'cbor', name: 'CBOR', text: 'Compact data used by devices and security keys. Without an app like this it can’t be read.' },
+]
+
+const screenshots = [
+  { src: screenInside, alt: 'A trip saved as JSON, with each part filled by how much it takes up' },
+  { src: screenCompare, alt: 'Two versions of the trip compared: what is new, gone and changed' },
+  { src: screenSearch, alt: 'Searching inside a file, in dark mode' },
+  { src: screenFormats, alt: 'Recent files in several formats similar to JSON' },
+]
+
+const shareImage = await getImage({
+  src: shareImageFile,
+  width: 1260,
+  height: Math.round((1260 * shareImageFile.height) / shareImageFile.width),
+  format: 'png',
+  layout: 'none',
+})
+---
+
+<WhatsInJSONLayout
+  title="WhatsInJSON"
+  shareTitle="WhatsInJSON, understand any JSON at a glance"
+  description="WhatsInJSON shows what a JSON file holds, whether you code or not. For iPhone, iPad and Mac. Nothing is uploaded."
+  image={{
+    src: shareImage.src,
+    width: Number(shareImage.attributes.width),
+    height: Number(shareImage.attributes.height),
+    alt: 'WhatsInJSON app icon and name, for iPhone, iPad and Mac',
+  }}
+  keywords={['json', 'json viewer', 'ios', 'ipad', 'mac']}
+>
+  {APP_STORE_ID && <meta slot="head" name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
+  <article class="wij">
+    <h2 class="general__pageTitle">WhatsInJSON</h2>
+
+    <header class="wij__hero">
+      <div class="wij__intro">
+        <p class="wij__name">
+          <Image src={projects.whatsinjson.icon} alt="" width={64} height={64} loading="eager" />
+          WhatsInJSON
+        </p>
+        <h1>Understand any JSON at a glance</h1>
+        <p class="wij__lead">
+          Many apps hand over your data in a JSON or similar file. WhatsInJSON shows you what is
+          inside, whether you code or not.
+        </p>
+        <AppStoreBadge app="WhatsInJSON" url={APP_STORE_URL} />
+        <p class="wij__devices">For iPhone, iPad and Mac, in English and Spanish.</p>
+      </div>
+
+      <section class="wij__demo" aria-label="Example of an open file">
+        <p class="wij__file">lisbon-trip.json</p>
+        <div class="wij__head">
+          <p class="wij__parts">
+            {tree.parts.length} parts and {tree.values.length} loose values
+          </p>
+          <p>{biggest.name} takes up the most space.</p>
+          <div class="wij__place" aria-hidden="true">
+            <span id="placeBar" style={`left: ${biggest.start * 100}%; width: ${biggest.width * 100}%`}></span>
+          </div>
+          <p class="wij__where">
+            <span id="placeName">{biggest.name}</span>
+            <span id="placeShare">{Math.round(biggest.width * 100)}%</span>
+          </p>
+        </div>
+        <div class="wij__rows" id="rows">
+          <JsonRows part={tree} open={[biggest.name]} />
+          <p class="wij__hint">This one works. Tap a part to see what it has inside.</p>
+        </div>
+      </section>
+    </header>
+
+    <div class="sheet">
+      <div class="wij__body">
+        <section class="wij__compare">
+          <div>
+            <h2>See what changed between two files</h2>
+            <p>
+              Open two versions of the same file and WhatsInJSON tells you what is new, what is gone
+              and which values are different, in the place where each one belongs.
+            </p>
+            <p>
+              The order of things, the spaces between them and the quotes around a number don&apos;t
+              count as changes.
+            </p>
+          </div>
+          <div class="wij__changes" role="img" aria-label="Tile Museum is new, LX Factory is gone, nights went from 2 to 3 and price from 190 to 285">
+            <p class="is-new"><b>Tile Museum</b><span>New</span></p>
+            <p class="is-gone"><b>LX Factory</b><span>Gone</span></p>
+            <p class="is-changed">nights<span><s>2</s><i>→</i>3</span></p>
+            <p class="is-changed">price<span><s>190</s><i>→</i>285</span></p>
+          </div>
+        </section>
+
+        <section class="wij__screens" aria-label="Screenshots">
+          {screenshots.map(shot => (
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.src.width}
+              widths={[300, 600, 900]}
+              sizes="(max-width: 48em) 60vw, 260px"
+            />
+          ))}
+        </section>
+
+        <section class="wij__does">
+          <h2>What it does</h2>
+          <dl>
+            <div>
+              <dt>Shows what takes up the space</dt>
+              <dd>The fuller a row, the more it takes up in the file. Everything starts closed, with the number of entries of each part.</dd>
+            </div>
+            <div>
+              <dt>Finds things and takes you there</dt>
+              <dd>Each result says what it belongs to and leads to its place in the file.</dd>
+            </div>
+            <div>
+              <dt>Explains it in a few words</dt>
+              <dd>
+                On devices with Apple Intelligence it can sum up a file, each part or a comparison. It
+                is Apple&apos;s AI, it works on your device and you can turn it off. It can make
+                mistakes, so the counts never come from it.
+              </dd>
+            </div>
+            <div>
+              <dt>Leaves your files where they are</dt>
+              <dd>Files are read in place. Nothing is uploaded, and the original never changes.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="wij__formats">
+          <h2>Not only JSON</h2>
+          <p>It opens similar files too. Tap one to see what it is.</p>
+          <div class="wij__endings">
+            {formats.map((format, index) => (
+              <button
+                type="button"
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                data-name={format.name}
+                data-text={format.text}
+              >
+                .{format.ending}
+              </button>
+            ))}
+          </div>
+          <p class="wij__format" id="format" aria-live="polite">
+            <b>{formats[0].name}</b>
+            <span>{formats[0].text}</span>
+          </p>
+        </section>
+
+        <figure class="wij__mac">
+          <Image
+            src={screenMac}
+            alt="WhatsInJSON on the Mac, with the file on the left and the selected part as a table"
+            width={screenMac.width}
+            widths={[640, 1072, 1600, 2216]}
+            sizes="(max-width: 1120px) 90vw, 1072px"
+          />
+          <figcaption>On iPad and Mac, the file on one side and the part you choose on the other.</figcaption>
+        </figure>
+
+        <section class="wij__end">
+          <div>
+            <h2>Price and requirements</h2>
+            <p>
+              Free at launch, with no ads and no account. It needs iOS or iPadOS 17, or macOS 14, or
+              later. Summaries need version 26 or later and a device with Apple Intelligence.
+            </p>
+          </div>
+          <div>
+            <h2>More about it</h2>
+            <ul>
+              <li><a href="/blog/whatsinjson/">Why I made it</a></li>
+              <li><a href="/projects/whatsinjson/support/">Support and FAQ</a></li>
+              <li><a href="/projects/whatsinjson/privacy/">Privacy policy</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</WhatsInJSONLayout>
+
+<script>
+  // The line above the rows marks which part of the file is being read, as in the app.
+  const rows = document.querySelector<HTMLElement>('#rows')!
+  const bar = document.querySelector<HTMLElement>('#placeBar')!
+  const name = document.querySelector<HTMLElement>('#placeName')!
+  const share = document.querySelector<HTMLElement>('#placeShare')!
+
+  const showPlace = (part: HTMLElement | null) => {
+    const start = Number(part?.dataset.start ?? 0)
+    const width = Number(part?.dataset.width ?? 1)
+    bar.style.left = `${Math.min(start * 100, 98)}%`
+    bar.style.width = `${Math.max(width * 100, 2)}%`
+    const parent = part?.parentElement?.closest<HTMLElement>('.json-part')
+    name.textContent = part
+      ? [parent?.dataset.name, part.dataset.name].filter(Boolean).join(' › ')
+      : 'Whole file'
+    share.textContent = width < 0.01 ? 'less than 1%' : `${Math.round(width * 100)}%`
+  }
+
+  rows.addEventListener('click', event => {
+    const row = (event.target as HTMLElement).closest('summary')
+    const part = row?.parentElement as HTMLDetailsElement | undefined
+    if (!row || !part) return
+
+    // The click comes before the change.
+    if (part.open) {
+      showPlace(part.parentElement!.closest<HTMLElement>('.json-part'))
+      return
+    }
+    showPlace(part)
+    // The row fills up for a moment when it opens.
+    row.classList.remove('is-surging')
+    void row.offsetWidth
+    row.classList.add('is-surging')
+  })
+
+  const format = document.querySelector<HTMLElement>('#format')!
+  const endings = document.querySelectorAll<HTMLButtonElement>('.wij__endings button')
+  endings.forEach(button =>
+    button.addEventListener('click', () => {
+      endings.forEach(other => other.setAttribute('aria-pressed', String(other === button)))
+      format.querySelector('b')!.textContent = button.dataset.name!
+      format.querySelector('span')!.textContent = button.dataset.text!
+    }),
+  )
+</script>
+
+<style is:global>
+  .wij {
+    h1,
+    h2 {
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    }
+
+    p,
+    dd {
+      line-height: 1.5;
+    }
+
+    .sheet a {
+      color: var(--brand-link);
+      font-weight: 700;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  .wij__hero {
+    box-sizing: border-box;
+    max-width: var(--brand-width);
+    margin: 0 auto;
+    padding: 3.5rem var(--brand-gutter) 4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 3rem 4.5rem;
+    align-items: start;
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.5rem, 5.6vw, 4.25rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+  }
+
+  .wij__intro {
+    padding-top: 1.5rem;
+  }
+
+  .wij__name {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 0 2rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    img {
+      display: block;
+      border-radius: 22.37%;
+      /* The icon is as yellow as the page. */
+      box-shadow: 0 0 0 1.5px rgba(43, 29, 14, 0.14), 0 6px 16px rgba(120, 80, 0, 0.22);
+    }
+  }
+
+  .wij__lead {
+    max-width: 30em;
+    margin: 0 0 1.75rem;
+    font-size: 1.2rem;
+  }
+
+  .wij__devices {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  /* A screen of the app. */
+  .wij__demo {
+    overflow: hidden;
+    border-radius: 36px;
+    background: var(--brand-bg);
+    box-shadow: 0 0 0 1px rgba(43, 29, 14, 0.08), 0 18px 44px rgba(120, 80, 0, 0.26);
+    p {
+      margin: 0;
+    }
+  }
+
+  .wij__file {
+    padding: 1rem 1.5rem;
+    background: var(--brand-bar);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .wij__head {
+    padding: 1rem 1.5rem 1.1rem;
+  }
+
+  .wij .wij__parts {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .wij__place {
+    position: relative;
+    overflow: hidden;
+    height: 8px;
+    margin: 0.9rem 0 0.4rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--brand-ink) 15%, transparent);
+    span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 4px;
+      background: var(--title);
+      transition:
+        left 0.46s var(--pour),
+        width 0.46s var(--pour);
+    }
+  }
+
+  .wij__where {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wij__rows {
+    margin: 0 10px;
+    padding: 14px 10px 1.25rem;
+    border-radius: 28px 28px 0 0;
+    background: var(--brand-surface);
+    interpolate-size: allow-keywords;
+  }
+
+  .wij .wij__hint {
+    padding: 0.75rem 14px 0;
+    color: var(--brand-quiet);
+    font-size: 0.88rem;
+  }
+
+  .json-part {
+    margin-bottom: 6px;
+    &::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.46s var(--pour),
+        content-visibility 0.46s allow-discrete;
+    }
+    &[open]::details-content {
+      height: auto;
+    }
+  }
+
+  .json-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: 6px 12px 6px 14px;
+    border-radius: 16px;
+    background: var(--row-base);
+    cursor: pointer;
+    list-style: none;
+    transition: transform 0.3s var(--pour);
+    -webkit-tap-highlight-color: transparent;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    /* How much the part takes up. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--row-fill);
+      transform: scaleX(var(--share));
+      transform-origin: left;
+      animation: wij-pour 0.64s calc(0.1s + var(--order) * 0.03s) var(--pour) backwards;
+    }
+
+    &.is-surging::before {
+      animation: wij-surge 0.72s ease-in-out;
+    }
+
+    &:active {
+      transform: scale(0.975);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+      border-radius: 16px;
+    }
+
+    > * {
+      position: relative;
+    }
+  }
+
+  .json-row__index {
+    align-self: flex-start;
+    min-width: 15px;
+    margin: 1px -2px 0 -6px;
+    border-radius: 5px;
+    background: var(--index);
+    color: var(--brand-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 15px;
+    text-align: center;
+  }
+
+  .json-row__name {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+    b {
+      display: block;
+      font-weight: 800;
+    }
+    small {
+      color: var(--row-quiet);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+  }
+
+  .json-row__size {
+    font-size: 0.92rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .json-row__arrow {
+    width: 8px;
+    height: 14px;
+    margin: 0 4px;
+    fill: none;
+    stroke: var(--brand-accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.46s var(--pour);
+    [open] > .json-row > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .json-part__inside {
+    margin: 6px 0 0 5px;
+    padding-left: 8px;
+    border-left: 2px solid var(--guide);
+  }
+
+  .json-values {
+    margin: 0;
+    font-size: 0.92rem;
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 7px 14px;
+    }
+    dt {
+      color: var(--brand-quiet);
+    }
+    dd {
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: right;
+    }
+  }
+
+  @keyframes wij-pour {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes wij-surge {
+    42% {
+      transform: scaleX(1);
+    }
+  }
+
+  .wij__body {
+    box-sizing: border-box;
+    max-width: var(--brand-width);
+    margin: 0 auto;
+    padding: 5rem calc(var(--brand-gutter) - var(--sheet-edge)) 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5.5rem;
+  }
+
+  .wij__compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 2rem 4.5rem;
+    align-items: center;
+    div:first-child p {
+      max-width: 34em;
+      margin: 0 0 0.75rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  .wij__changes {
+    display: grid;
+    gap: 6px;
+    p {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      min-height: 52px;
+      margin: 0;
+      padding: 6px 18px;
+      border-radius: 16px;
+    }
+    b,
+    span {
+      font-weight: 800;
+    }
+    .is-new {
+      background: var(--new);
+      span {
+        color: var(--new-text);
+      }
+    }
+    .is-gone {
+      border: 2px dashed var(--gone-line);
+      b {
+        text-decoration: line-through;
+      }
+      span {
+        color: var(--gone-text);
+      }
+    }
+    .is-changed {
+      min-height: 40px;
+      color: var(--brand-quiet);
+      span {
+        color: var(--brand-ink);
+      }
+      s {
+        color: var(--brand-quiet);
+        font-weight: 600;
+      }
+      i {
+        margin: 0 0.5rem;
+        color: var(--brand-accent);
+        font-style: normal;
+      }
+    }
+  }
+
+  .wij__screens {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12% / 5.5%;
+      box-shadow: 0 0 0 1px rgba(43, 29, 14, 0.12);
+    }
+  }
+
+  .wij__does dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 4.5rem;
+    margin: 1.75rem 0 0;
+    dt {
+      margin-bottom: 0.35rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    dd {
+      margin: 0;
+    }
+  }
+
+  .wij__formats {
+    p {
+      margin: 0;
+    }
+  }
+
+  .wij__endings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1.25rem 0;
+    button {
+      min-height: 44px;
+      padding: 0 1rem;
+      border: 0;
+      border-radius: 22px;
+      background: var(--row-base);
+      color: var(--brand-ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background-color 0.3s,
+        transform 0.3s var(--pour);
+      &:hover {
+        background: var(--guide);
+      }
+      &:active {
+        transform: scale(0.95);
+      }
+      &[aria-pressed='true'] {
+        background: var(--row-fill);
+      }
+    }
+  }
+
+  .wij__format {
+    /* Room for the longest text, so the page does not move. */
+    min-height: 5em;
+    max-width: 38em;
+    font-size: 1.1rem;
+    b {
+      display: block;
+      font-weight: 800;
+    }
+  }
+
+  .wij__mac {
+    margin: 0;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1.2%;
+      filter: drop-shadow(0 14px 30px rgba(120, 80, 0, 0.22));
+    }
+    figcaption {
+      margin-top: 1.25rem;
+      color: var(--brand-quiet);
+      text-align: center;
+    }
+  }
+
+  .wij__end {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 4.5rem;
+    h2 {
+      font-size: 1.5rem;
+    }
+    p {
+      margin: 0;
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+  }
+
+  @media (max-width: 56em) {
+    .wij__hero,
+    .wij__compare {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wij__hero {
+      padding: 1.5rem var(--sheet-edge) 2.5rem;
+    }
+
+    .wij__intro {
+      padding: 0 calc(var(--brand-gutter) - var(--sheet-edge));
+    }
+
+    .wij__body {
+      padding-top: 3rem;
+      gap: 4rem;
+    }
+
+    .wij__does dl,
+    .wij__end {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 48em) {
+    .wij__screens {
+      grid-template-columns: repeat(4, 60%);
+      gap: 0.9rem;
+      margin: 0 calc((var(--brand-gutter) - var(--sheet-edge)) * -1);
+      padding: 2px calc(var(--brand-gutter) - var(--sheet-edge));
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      img {
+        scroll-snap-align: center;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wij *,
+    .wij *::before,
+    .wij *::details-content {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

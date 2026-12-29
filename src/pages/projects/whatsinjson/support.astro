@@ -1,0 +1,188 @@
+---
+import ProjectDocument from '../../../components/ProjectDocument.astro'
+import WhatsInJSONLayout from '../../../layouts/WhatsInJSONLayout.astro'
+import { projects } from '../../../lib/projects'
+
+const contactEmail = 'whatsinJSON@robertovg.com'
+const privacyUrl = 'https://robertovg.com/projects/whatsinjson/privacy/'
+const endings =
+  '.json, .geojson, .topojson, .har, .ipynb, .webmanifest, .gltf, .jsonl, .ndjson, .jsonc, .json5, .msgpack, .mpk, .cbor'
+---
+
+<WhatsInJSONLayout
+  title="WhatsInJSON support"
+  description="Support for the WhatsInJSON app for iPhone, iPad and Mac. English and Spanish."
+  noindex
+>
+  <ProjectDocument heading="WhatsInJSON support" project={projects.whatsinjson}>
+
+    <section id="en" lang="en">
+      <h1>WhatsInJSON support</h1>
+      <p>
+        WhatsInJSON shows what is inside a JSON or similar file, on iPhone, iPad and Mac. Questions,
+        bugs or ideas: write to{' '}
+        <strong>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </strong>. I read every message and reply as soon as I can.
+      </p>
+      <p>
+        When you report a problem, it helps to include your device, its system version and the
+        WhatsInJSON version shown at the bottom of Settings. Please don&apos;t send the file if it
+        has personal data: describing it is enough to start.
+      </p>
+      <p>
+        Privacy policy: <a href={privacyUrl}>{privacyUrl}</a>
+      </p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>How do I open a file?</h3>
+      <p>
+        Tap &quot;Open a file&quot; and choose it. From other apps, share the file and choose
+        WhatsInJSON. On the Mac you can also drag it to the window, or right-click it in Finder and
+        choose Open With › WhatsInJSON.
+      </p>
+
+      <h3>Which files does it open?</h3>
+      <p>
+        <code>{endings}</code>
+      </p>
+      <p>Up to 50 MB and a million pieces of data per file.</p>
+
+      <h3>What does the yellow in each row mean?</h3>
+      <p>
+        How much that part takes up. The fuller a row, the more space it takes in the part that
+        holds it.
+      </p>
+
+      <h3>How do I compare two files?</h3>
+      <p>
+        Open one, tap &quot;Compare&quot; and choose the other. You will see what is new, what is
+        gone and which values have changed. The order of things, the spacing between them and quotes
+        around a number don&apos;t count as changes. You can swap the files if they are the wrong
+        way round.
+      </p>
+
+      <h3>Can I edit a file?</h3>
+      <p>No. WhatsInJSON only reads, so the original never changes.</p>
+
+      <h3>Are my files uploaded anywhere?</h3>
+      <p>No. They are read on your device, where they are, and the app keeps no copy.</p>
+
+      <h3>Why don&apos;t I see summaries?</h3>
+      <p>
+        They need iOS, iPadOS or macOS 26 or later and a device with Apple Intelligence turned on.
+        Settings tells you what is missing. Everything else works the same without them.
+      </p>
+
+      <h3>Can a summary be wrong?</h3>
+      <p>
+        Yes. It is written by Apple&apos;s on-device AI and it can make mistakes, above all in very
+        technical files. The counts are worked out by the app, not by the AI. You can turn summaries
+        off in Settings.
+      </p>
+
+      <h3>It says my file isn&apos;t valid JSON</h3>
+      <p>
+        The file has a mistake in its format, and the message tells you on which line. If it was
+        made by another app, try exporting it again.
+      </p>
+
+      <h3>A recent file doesn&apos;t open</h3>
+      <p>
+        It may have been moved or deleted. WhatsInJSON remembers where a file was, not what it said,
+        so you need to open it again from its new place.
+      </p>
+
+      <h3>Which devices and languages does it support?</h3>
+      <p>
+        iPhone and iPad with iOS or iPadOS 17 or later, and Mac with macOS 14 or later. English and
+        Spanish: it follows your device, and you can change it in Settings.
+      </p>
+    </section>
+
+    <section id="es" lang="es">
+      <h1>Soporte de WhatsInJSON</h1>
+      <p>
+        WhatsInJSON enseña qué hay dentro de un archivo JSON o similar, en iPhone, iPad y Mac. Para
+        dudas, errores o ideas, escribe a{' '}
+        <strong>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </strong>. Leo todos los mensajes y respondo lo antes posible.
+      </p>
+      <p>
+        Si me cuentas un problema, ayuda mucho que indiques el dispositivo, la versión del sistema y
+        la versión de WhatsInJSON que aparece al final de Ajustes. Por favor, no envíes el archivo si
+        tiene datos personales: con describirlo basta para empezar.
+      </p>
+      <p>
+        Política de privacidad: <a href={`${privacyUrl}#es`}>{privacyUrl}</a>
+      </p>
+
+      <h2>Preguntas frecuentes</h2>
+
+      <h3>¿Cómo abro un archivo?</h3>
+      <p>
+        Pulsa &quot;Abrir un archivo&quot; y elígelo. Desde otras aplicaciones, comparte el archivo y
+        elige WhatsInJSON. En el Mac también puedes arrastrarlo a la ventana, o hacer clic derecho en
+        el Finder y elegir Abrir con › WhatsInJSON.
+      </p>
+
+      <h3>¿Qué archivos abre?</h3>
+      <p>
+        <code>{endings}</code>
+      </p>
+      <p>Hasta 50 MB y un millón de datos por archivo.</p>
+
+      <h3>¿Qué significa el amarillo de cada fila?</h3>
+      <p>
+        Lo que ocupa esa parte. Cuanto más llena está una fila, más ocupa dentro de la parte que la
+        contiene.
+      </p>
+
+      <h3>¿Cómo comparo dos archivos?</h3>
+      <p>
+        Abre uno, pulsa &quot;Comparar&quot; y elige el otro. Verás lo nuevo, lo que ya no está y los
+        datos que han cambiado. No cuentan como cambios el orden, los espacios entre los datos ni las
+        comillas de un número. Si están al revés, puedes intercambiar los archivos.
+      </p>
+
+      <h3>¿Puedo editar un archivo?</h3>
+      <p>No. WhatsInJSON solo lee, así que el original no cambia nunca.</p>
+
+      <h3>¿Se suben mis archivos a algún sitio?</h3>
+      <p>No. Se leen en tu dispositivo, donde están, y la app no guarda ninguna copia.</p>
+
+      <h3>¿Por qué no veo resúmenes?</h3>
+      <p>
+        Necesitan iOS, iPadOS o macOS 26 o posterior y un dispositivo con Apple Intelligence
+        activada. En Ajustes se indica qué falta. Lo demás funciona igual sin ellos.
+      </p>
+
+      <h3>¿Puede equivocarse un resumen?</h3>
+      <p>
+        Sí. Lo escribe la IA de Apple en tu dispositivo y puede equivocarse, sobre todo en archivos
+        muy técnicos. Los recuentos los calcula la app, no la IA. Puedes desactivar los resúmenes en
+        Ajustes.
+      </p>
+
+      <h3>Dice que mi archivo no es un JSON válido</h3>
+      <p>
+        El archivo tiene un error de formato, y el mensaje indica en qué línea. Si lo creó otra
+        aplicación, prueba a exportarlo otra vez.
+      </p>
+
+      <h3>Un archivo reciente no se abre</h3>
+      <p>
+        Puede que se haya movido o borrado. WhatsInJSON recuerda dónde estaba un archivo, no lo que
+        decía, así que hay que abrirlo otra vez desde su nuevo sitio.
+      </p>
+
+      <h3>¿En qué dispositivos e idiomas funciona?</h3>
+      <p>
+        En iPhone y iPad con iOS o iPadOS 17 o posterior, y en Mac con macOS 14 o posterior. En
+        español y en inglés: usa el idioma de tu dispositivo y puedes cambiarlo en Ajustes.
+      </p>
+    </section>
+  </ProjectDocument>
+</WhatsInJSONLayout>
