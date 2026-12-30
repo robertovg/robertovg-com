@@ -214,7 +214,7 @@ const shareImage = await getImage({
 
 <style is:global>
   .stronglist {
-    color: var(--color-text-dark);
+    color: var(--color-text);
 
     a,
     a:link,
@@ -236,6 +236,8 @@ const shareImage = await getImage({
       border-radius: 14px;
       background: #f1ede5;
       color: #172b2e;
+      /* The colors of the app, the same in both themes. */
+      --color-link: #0000ee;
     }
 
     /* The icon PNG is a full-bleed square, so the page applies the iOS corner mask itself. */
