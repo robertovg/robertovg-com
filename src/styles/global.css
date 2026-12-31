@@ -1,4 +1,7 @@
 :root {
+  color-scheme: light;
+  --color-text: #000;
+  /* The same in both themes, for text over a color. */
   --color-text-dark: #000;
   --color-text-light: #fff;
   --color-media: rgb(85, 26, 139);
@@ -6,10 +9,39 @@
   --color-border: #ccc;
   --color-wrapper-bg: rgba(85, 26, 139, 0.05);
   --color-main-bg: #fff;
-  --color-gradient-top: #3b10bb;
-  --color-gradient-bottom: #1cefff;
+  --color-panel: #fff;
+  --color-field: #fff;
+  --color-code-bg: #f5f2f0;
+  --color-error: #b00020;
+  --color-focus: #3b10bb;
+  --color-focus-ring: rgba(59, 16, 187, 0.12);
+  --color-mark: yellow;
+  /* Lines and soft shadows: rgb(var(--shade) / 0.16). */
+  --shade: 0 0 0;
+  /* Darkens the gradient around the page. */
+  --gradient-dim: 0;
   --color-blog-item-hover: rgba(72, 123, 49, 0.75);
   --max-main-width: 1200px;
+}
+
+/* Set by the script in BaseLayout.astro, from the switch in the footer or the device. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-text: #ececf1;
+  --color-media: #d0adf0;
+  --color-link: #8fc7ff;
+  --color-border: #4a4a55;
+  --color-wrapper-bg: rgba(208, 173, 240, 0.1);
+  --color-main-bg: #1d1d22;
+  --color-panel: #26262d;
+  --color-field: #17171b;
+  --color-code-bg: #2b2b33;
+  --color-error: #ff8fa0;
+  --color-focus: #8fc7ff;
+  --color-focus-ring: rgba(143, 199, 255, 0.25);
+  --color-mark: #ffe58a;
+  --shade: 255 255 255;
+  --gradient-dim: 0.35;
 }
 
 /* CSS Mini Reset */
@@ -68,6 +100,21 @@ img { border: 0; }
 .js .blur-image.is-cached img { transition: none; }
 
 body {
+  color: var(--color-text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+}
+
+mark {
+  background: var(--color-mark);
+  color: var(--color-text-dark);
+}
+
+/* The links of the browser are too purple over a dark page. With :where() any other
+   rule for a link still wins. */
+:where(:root[data-theme='dark']:not([data-brand])) a {
+  color: var(--color-link);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }

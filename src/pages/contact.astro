@@ -157,14 +157,14 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
       gap: 0.9rem;
       padding: 1.25rem;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--color-panel);
     }
 
     label {
       font-size: 0.92rem;
       font-weight: 600;
       letter-spacing: 0.01em;
-      color: var(--color-text-dark);
+      color: var(--color-text);
     }
 
     input,
@@ -172,12 +172,12 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
       width: 100%;
       box-sizing: border-box;
       font: inherit;
-      color: var(--color-text-dark);
-      background-color: rgba(255, 255, 255, 0.98);
-      border: 1px solid rgba(0, 0, 0, 0.16);
+      color: var(--color-text);
+      background-color: var(--color-field);
+      border: 1px solid rgb(var(--shade) / 0.16);
       border-radius: 10px;
       padding: 0.95rem 1rem;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+      box-shadow: inset 0 1px 2px rgb(var(--shade) / 0.03);
       transition:
         border-color 160ms ease,
         box-shadow 160ms ease,
@@ -187,15 +187,14 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
 
     input::placeholder,
     textarea::placeholder {
-      color: rgba(0, 0, 0, 0.44);
+      color: rgb(var(--shade) / 0.44);
     }
 
     input:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--color-gradient-top);
-      box-shadow: 0 0 0 4px rgba(59, 16, 187, 0.12);
-      background-color: #fff;
+      border-color: var(--color-focus);
+      box-shadow: 0 0 0 4px var(--color-focus-ring);
     }
 
     textarea {
@@ -218,16 +217,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
     }
 
     .contact-error {
-      color: #b00020;
+      color: var(--color-error);
     }
 
     button {
       justify-self: start;
       padding: 0.78rem 1.05rem;
-      border: 1px solid rgba(0, 0, 0, 0.22);
+      border: 1px solid rgb(var(--shade) / 0.22);
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--color-text-dark);
+      background: var(--color-panel);
+      color: var(--color-text);
       font: inherit;
       font-weight: 600;
       line-height: 1;
@@ -239,15 +238,14 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
 
     button:hover:not([disabled]) {
       transform: translateY(-1px);
-      background: rgba(255, 255, 255, 1);
-      border-color: rgba(0, 0, 0, 0.32);
+      border-color: rgb(var(--shade) / 0.32);
       cursor: pointer;
     }
 
     button:focus {
       outline: none;
-      border-color: rgba(0, 0, 0, 0.4);
-      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+      border-color: rgb(var(--shade) / 0.4);
+      box-shadow: 0 0 0 3px rgb(var(--shade) / 0.08);
     }
 
     button[disabled] {
