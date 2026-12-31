@@ -1,13 +1,6 @@
 ---
 import ThemeSwitch from './ThemeSwitch.astro'
 
-interface Props {
-  /** The pages of an app follow the device instead. */
-  themeSwitch: boolean
-}
-
-const { themeSwitch } = Astro.props
-
 // Icon paths from Font Awesome brands.
 const socialLinks = [
   {
@@ -82,7 +75,7 @@ const socialLinks = [
       ))
     }
   </div>
-  {themeSwitch && <ThemeSwitch />}
+  <ThemeSwitch />
   <div class="cookie-banner" id="cookieBanner" role="status" aria-live="polite" hidden>
     <p>
       This website uses cookies to ensure you get the best experience on our website.{' '}

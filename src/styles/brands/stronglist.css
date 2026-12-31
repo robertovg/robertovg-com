@@ -21,7 +21,7 @@
   --brand-hole: #d9d3c6;
   --brand-shape: #4f6633;
 
-  @media (prefers-color-scheme: dark) {
+  :root[data-theme='dark'] & {
     --brand-bg: #172b2e;
     --brand-surface: #20383b;
     --brand-ink: #f1ede5;

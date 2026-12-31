@@ -54,8 +54,12 @@ const [touchIcon, tabIcon] = await Promise.all([brandIcon(180), brandIcon(64)])
     {
       brand ? (
         <>
-          <meta name="theme-color" media="(prefers-color-scheme: light)" content={brand.themeColor.light} />
-          <meta name="theme-color" media="(prefers-color-scheme: dark)" content={brand.themeColor.dark} />
+          <meta
+            name="theme-color"
+            content={brand.themeColor.light}
+            data-light={brand.themeColor.light}
+            data-dark={brand.themeColor.dark}
+          />
           <link rel="apple-touch-icon" sizes="180x180" href={touchIcon} />
           <link rel="icon" type="image/png" sizes="64x64" href={tabIcon} />
         </>
@@ -89,11 +93,12 @@ const [touchIcon, tabIcon] = await Promise.all([brandIcon(180), brandIcon(64)])
           }
         }
         const apply = value => {
-          // The pages of an app always follow the device, like the app they continue.
-          const canChoose = !root.dataset.brand
-          const choice = canChoose && (value === 'light' || value === 'dark') ? value : 'auto'
+          const choice = value === 'light' || value === 'dark' ? value : 'auto'
           root.dataset.themeChoice = choice
           root.dataset.theme = choice === 'auto' ? (deviceIsDark.matches ? 'dark' : 'light') : choice
+          // Only the pages of an app have a color for the bars of the browser.
+          const themeColor = document.querySelector('meta[name="theme-color"]')
+          if (themeColor) themeColor.content = themeColor.dataset[root.dataset.theme]
           document.dispatchEvent(new Event('themechange'))
         }
         window.setTheme = choice => {
@@ -159,7 +164,7 @@ const [touchIcon, tabIcon] = await Promise.all([brandIcon(180), brandIcon(64)])
       <main class="page">
         <Header />
         <div class="page-body"><slot /></div>
-        <Footer themeSwitch={!brand} />
+        <Footer />
       </main>
     </div>
   </body>

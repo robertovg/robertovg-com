@@ -31,7 +31,7 @@
 
   font-weight: 500;
 
-  @media (prefers-color-scheme: dark) {
+  :root[data-theme='dark'] & {
     --brand-bg: #3a2a08;
     --brand-bar: #463614;
     --brand-surface: #17110a;
@@ -73,5 +73,12 @@
 
   @media (min-width: 48.01em) {
     --sheet-edge: 16px;
+  }
+
+  /* The sheet is narrower than the page, and the icons have to fit in it. */
+  @media (max-width: 48em) {
+    .social-links {
+      grid-gap: 0;
+    }
   }
 }

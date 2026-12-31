@@ -75,7 +75,7 @@ This is a nice style inspired on [emotion](https://emotion.sh/). Help to fill th
 
 The switch in the footer (`ThemeSwitch.astro`) offers light, dark or the theme of the device, which is the default. A script in `BaseLayout.astro` applies the choice before the first paint, as `data-theme` in `<html>`, and keeps it in the browser.
 
-The colors of each theme are variables in `src/styles/global.css`. For anything that needs more than a color, use `:root[data-theme='dark']` instead of `prefers-color-scheme`, so it follows the switch. The pages of an app have no switch: they always follow the device, with `prefers-color-scheme`.
+The colors of each theme are variables in `src/styles/global.css`. For anything that needs more than a color, use `:root[data-theme='dark']` instead of `prefers-color-scheme`, so it follows the switch.
 
 ### --padding-base vars compatible with fixed and responsive
 

@@ -323,7 +323,7 @@ const shareImage = await getImage({
       img {
         width: min(300px, 80%);
         height: auto;
-        @media (prefers-color-scheme: dark) {
+        :root[data-theme='dark'] & {
           filter: brightness(0) invert(0.93);
         }
       }
