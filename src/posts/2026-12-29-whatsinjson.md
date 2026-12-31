@@ -4,7 +4,7 @@ path: '/blog/whatsinjson'
 category: projects
 tags: [whatsinjson, json, ios, mac, swiftui, apps]
 published: true
-date: '2026-12-29'
+date: '2099-01-01' # TBD: set the day the app is out in the App Store
 featuredImage: './images/whatsinjson.png'
 ---
 
