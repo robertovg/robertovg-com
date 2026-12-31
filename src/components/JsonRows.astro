@@ -1,0 +1,52 @@
+---
+import type { Part } from '../lib/jsonTree'
+
+// The rows of WhatsInJSON. Each one is filled with yellow by how much it takes
+// up, and opens to show what it holds. The styles are in the page of the project.
+interface Props {
+  part: Part
+  /** Names of the parts that are open at the start. */
+  open?: string[]
+}
+
+const { part, open = [] } = Astro.props
+---
+
+{
+  part.parts.map((child, order) => (
+    <details
+      class="json-part"
+      open={open.includes(child.name)}
+      data-name={child.name}
+      data-start={child.start.toFixed(4)}
+      data-width={child.width.toFixed(4)}
+    >
+      <summary class="json-row" style={`--share: ${child.share.toFixed(3)}; --order: ${order}`}>
+        {child.index && <span class="json-row__index">{child.index}</span>}
+        <span class="json-row__name">
+          <b>{child.name}</b>
+          <small>{child.detail}</small>
+        </span>
+        <span class="json-row__size">{child.size}</span>
+        <svg class="json-row__arrow" viewBox="0 0 8 14" aria-hidden="true">
+          <path d="m1.5 1.5 5 5.5-5 5.5" />
+        </svg>
+      </summary>
+      <div class="json-part__inside">
+        <Astro.self part={child} open={open} />
+      </div>
+    </details>
+  ))
+}
+{
+  part.values.length > 0 && (
+    <dl class="json-values">
+      {part.values.map(({ name, value }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

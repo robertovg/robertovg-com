@@ -1,0 +1,15 @@
+---
+import '@fontsource-variable/source-serif-4'
+import '../styles/brands/brand.css'
+import '../styles/brands/stronglist.css'
+import type { ComponentProps } from 'astro/types'
+import icon from '../images/stronglist/app-icon.png'
+import BaseLayout from './BaseLayout.astro'
+
+type Props = Omit<ComponentProps<typeof BaseLayout>, 'brand'>
+---
+
+<BaseLayout {...Astro.props} brand={{ name: 'stronglist', themeColor: { light: '#f1ede5', dark: '#172b2e' }, icon }}>
+  <slot name="head" slot="head" />
+  <slot />
+</BaseLayout>

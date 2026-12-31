@@ -112,7 +112,7 @@ mark {
 
 /* The links of the browser are too purple over a dark page. With :where() any other
    rule for a link still wins. */
-:where(:root[data-theme='dark']) a {
+:where(:root[data-theme='dark']:not([data-brand])) a {
   color: var(--color-link);
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-decoration-thickness: 1px;

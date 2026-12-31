@@ -3,7 +3,13 @@ import { getPublishedPosts } from '../lib/posts'
 import { canonicalUrl } from '../lib/site'
 
 // App Store policy and support pages stay out of the sitemap.
-const excluded = ['/404', '/projects/stronglist/privacy', '/projects/stronglist/support']
+const excluded = [
+  '/404',
+  '/projects/stronglist/privacy',
+  '/projects/stronglist/support',
+  '/projects/whatsinjson/privacy',
+  '/projects/whatsinjson/support',
+]
 
 export const GET: APIRoute = async () => {
   const pages = Object.keys(import.meta.glob('./**/*.astro'))

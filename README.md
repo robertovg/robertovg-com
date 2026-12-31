@@ -81,6 +81,10 @@ The colors of each theme are variables in `src/styles/global.css`. For anything 
 
 To make this flexible padding compatible with the header ( which is sometimes fixed or not ) I used some new css vars to adapt the padding of the main area and so show the background gradient.
 
+### Projects with their own look
+
+The pages of StrongList and WhatsInJSON look like their apps, light and dark, because many people arrive from a link inside them. Each one has a layout (`src/layouts/StrongListLayout.astro`, `src/layouts/WhatsInJSONLayout.astro`) and its colors and type in `src/styles/brands`. The header and the footer are the ones of the site, in the colors of the app.
+
 ### Images rendering using sharp technique
 
 The `Image` component from Astro uses sharp to create every size of each image in webp.

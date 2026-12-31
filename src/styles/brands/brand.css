@@ -1,0 +1,159 @@
+/* Shared by the projects with their own identity. Many people arrive from a link
+   inside the app, so the look of robertovg.com gives way to the one of the app:
+   the header and the footer keep their content, but quiet and in its colors.
+   Each brand sets the --brand-* values in its own file. */
+
+.brand {
+  background: var(--brand-bg);
+  color: var(--brand-ink);
+  font-family: var(--brand-font);
+  -webkit-font-smoothing: antialiased;
+
+  .page-background {
+    padding: 0;
+    background: var(--brand-bg);
+  }
+
+  .page {
+    max-width: none;
+    min-height: 100vh;
+    grid-template-rows: 50px 1fr auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .page-body {
+    padding: 0;
+  }
+
+  .nav-wrapper {
+    --color-text-light: var(--brand-ink);
+    --color-media: var(--brand-ink);
+    background: var(--brand-bar);
+    /* Above the content of the page, also when it is not fixed. */
+    position: relative;
+    z-index: 5;
+    /* Part of the page, instead of a bar that follows the reader. */
+    &.fixed {
+      position: relative;
+      background: var(--brand-bar);
+    }
+  }
+
+  .nav-links {
+    box-sizing: border-box;
+    height: 100%;
+    max-width: var(--brand-width);
+    margin: 0 auto;
+    padding: 0 var(--brand-gutter);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    padding: 5px 0 5px 12px;
+    &.nav-link--home {
+      padding-left: 0;
+    }
+    &:hover {
+      transform: none;
+    }
+    a {
+      color: var(--brand-ink);
+    }
+    &:hover a,
+    &.actual a {
+      border-image: none;
+      border-bottom: 2px solid var(--brand-accent);
+    }
+    &.actual,
+    &:hover {
+      span {
+        color: var(--brand-accent);
+      }
+    }
+  }
+
+  .footer {
+    padding: 1.5rem var(--brand-gutter) 2rem;
+    color: var(--brand-ink);
+    gap: 0.5rem;
+    &:hover {
+      background: none;
+    }
+    h3 {
+      margin: 0;
+      color: var(--brand-quiet);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+  }
+
+  .social-link {
+    color: var(--brand-quiet);
+    border-radius: 12px;
+    font-size: 1.35rem;
+    &:hover {
+      transform: none;
+      color: var(--brand-ink);
+      background: color-mix(in srgb, var(--brand-ink) 9%, transparent);
+    }
+  }
+
+  .cookie-banner {
+    width: min(100%, 44rem);
+    box-sizing: border-box;
+    justify-self: center;
+    text-align: left;
+    border-radius: 16px;
+    background: var(--brand-ink);
+    color: var(--brand-bg);
+    a {
+      color: inherit;
+    }
+    button {
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--brand-bg);
+      color: var(--brand-ink);
+      font-family: inherit;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 48em) {
+    .page {
+      min-height: 100vh;
+      .general__pageTitle {
+        top: 0;
+        left: 0;
+        z-index: 6;
+        margin: 0 var(--brand-gutter);
+        line-height: 50px;
+        font-family: var(--brand-title-font);
+        font-weight: 700;
+      }
+    }
+
+    .nav-links {
+      padding: 0;
+      #mobileMenuCheckbox:checked ~ & {
+        width: 100%;
+        max-width: none;
+        height: 100vh;
+        top: 0;
+        padding: 0;
+        font-size: 1.75rem;
+        border-radius: 0;
+        background: var(--brand-bg);
+        z-index: 7;
+      }
+    }
+  }
+}
